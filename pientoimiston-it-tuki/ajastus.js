@@ -234,12 +234,19 @@
     lataus.appendChild(linkki);
     kohde.appendChild(lataus);
 
+    // Perusohje ensin: mitä tehdään, mitä tallennetaan ja milloin työ on valmis.
+    var lyhyesti = elementti("div", null, "lyhyesti");
+    if (p.lyhyesti) lyhyesti.appendChild(otsikoitu(null, "Lyhyesti:", p.lyhyesti));
+    lyhyesti.appendChild(otsikoitu("tallenna", "Tallenna:", p.tallenna));
+    lyhyesti.appendChild(otsikoitu("valmis", "Valmis, kun:", p.valmis));
+    kohde.appendChild(lyhyesti);
+
     kohde.appendChild(otsikoitu("miksi", "Miksi:", p.miksi));
+    kohde.appendChild(elementti("p", "Tee näin:", "tee-nain"));
     var osat = elementti("ol");
     p.osat.forEach(function (osa) { osat.appendChild(elementti("li", osa)); });
     kohde.appendChild(osat);
-    kohde.appendChild(otsikoitu("valmis", "Valmis, kun:", p.valmis));
-    kohde.appendChild(otsikoitu("tallenna", "Tallenna:", p.tallenna));
+    kohde.appendChild(elementti("p", "Lopuksi tarkista vaiheen alun laatikosta, että olet tehnyt kaiken, mitä kohdassa ”Valmis, kun” lukee.", "lopuksi"));
     if (p.vihje) {
       var vihje = elementti("details");
       vihje.appendChild(elementti("summary", p.vihje.otsikko));

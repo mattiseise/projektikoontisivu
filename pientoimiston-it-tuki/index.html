@@ -37,6 +37,12 @@
 .naytto-ohje .latausnappi { display: inline-block; background: var(--luumu); color: var(--hoyry); border: var(--line-w) solid var(--luumu); padding: .6rem 1.2rem; border-radius: var(--radius-pill); text-decoration: none; font: inherit; font-weight: 700; cursor: pointer; transition: background .18s ease, transform .18s var(--liike); }
 .naytto-ohje .latausnappi:hover { background: var(--mustaherukka); color: var(--hoyry); }
 .naytto-ohje .latausnappi:active { transform: scale(.97); }
+.naytto-ohje .lyhyesti { background: var(--valkoinen); color: var(--ink); border: var(--line-w) solid var(--line-strong); border-left: .4rem solid var(--luumu); padding: .7rem 1rem; margin: .6rem 0 1rem; }
+.naytto-ohje .lyhyesti p { margin: .35rem 0; }
+.naytto-ohje .lyhyesti ul { margin: .3rem 0; }
+.naytto-ohje .lyhyesti strong { color: var(--luumu); }
+.naytto-ohje .tee-nain { font-weight: 700; margin: 1.3rem 0 .2rem; }
+.naytto-ohje .lopuksi { color: var(--ink-soft); }
 .tvt-table { overflow: auto; }
 .tvt-table table { border-collapse: collapse; min-width: 38rem; width: 100%; margin-bottom: .75rem; background: var(--valkoinen); }
 .tvt-table th, .tvt-table td { padding: .65rem; vertical-align: top; text-align: left; border-bottom: 1px solid var(--line); }
@@ -64,10 +70,17 @@
 
 <section id="eteneminen">
   <h2>Näin näyttö etenee</h2>
-  <p>Sinulla on aikaa viisi työpäivää. Näyttö on koko viikon työsi: varaa siihen joka päivä noin kuusi tuntia. Työtä on yhteensä noin 30 tuntia. Jokaisen työvaiheen alussa kerrotaan, kuinka kauan se suunnilleen kestää.</p>
-  <p>Asiakkaasi Masa on kuvitteellinen. Hänen viestinsä ovat valmiina tällä sivulla, ja ne aukeavat aikataulusi mukaan. Sinä kirjoitat Masalle viestit viestikanavaan niin kuin kirjoittaisit oikealle asiakkaalle. Aloita ne sanoilla ”Hei Masa”. Masa ei vastaa viestikanavassa. Opettaja lukee viestisi ja arvioi ne.</p>
-  <p>Näytön lopussa pidätte näyttöpuhelun. Se on videopuhelu, jossa jaat tietokoneesi näytön opettajalle. Näytät hänelle työsi ja selität sen itse.</p>
-  <p>Tästä näytöstä voit saada enintään arvosanan Hyvä 3. Syyn näet, kun avaat alempana kohdan ”Miten näyttö arvioidaan?”.</p>
+  <div class="lyhyesti">
+    <p><strong>Tärkeimmät asiat:</strong></p>
+    <ul>
+      <li>Sinulla on aikaa viisi työpäivää. Näyttö on koko viikon työsi: työtä on yhteensä noin 30 tuntia, joten varaa siihen joka päivä noin kuusi tuntia. Jokaisen työvaiheen alussa kerrotaan, kuinka kauan se suunnilleen kestää.</li>
+      <li>Asiakkaasi Masa on kuvitteellinen. Hänen viestinsä ovat valmiina tällä sivulla, ja ne aukeavat aikataulusi mukaan.</li>
+      <li>Sinä kirjoitat Masalle viestit viestikanavaan niin kuin kirjoittaisit oikealle asiakkaalle. Kanavasta sovit opettajan kanssa vaiheessa 1. Aloita viestit sanoilla ”Hei Masa”. Masa ei vastaa viestikanavassa. Opettaja lukee viestisi ja arvioi ne.</li>
+      <li>Näytön lopussa pidät opettajan kanssa näyttöpuhelun. Se on videopuhelu, jossa jaat tietokoneesi näytön opettajalle, näytät hänelle työsi ja selität sen itse.</li>
+      <li>Ota opettajaan yhteyttä heti, jos jokin laite puuttuu, et saa ketään kokeilemaan ohjettasi tai olet jäljessä enemmän kuin puoli työpäivää. Tarkemmat ohjeet ovat alempana.</li>
+      <li>Tästä näytöstä voit saada enintään arvosanan Hyvä 3. Syyn näet, kun avaat alempana kohdan ”Miten näyttö arvioidaan?”.</li>
+    </ul>
+  </div>
 
   <div class="laatikko">
     <h3>Aikataulusi</h3>
@@ -75,12 +88,6 @@
     <noscript><p>Aikataulu ja uusi tukipyyntö tarvitsevat JavaScriptiä. Salli se selaimessa tälle sivulle.</p></noscript>
   </div>
   <p>Kesken viikon Masalta tulee uusi tukipyyntö, yleensä kolmantena päivänä klo 10.00. Tarkan päivän näet aikataulustasi. Pyyntö ilmestyy tälle sivulle kohtaan <a href="#lisapyynto">Uusi tukipyyntö</a>, etkä näe sitä etukäteen. Varaa sille suunnitelmassasi kolmesta neljään tuntia. Uudessa tukipyynnössä päivität vaiheessa 3 tekemääsi taulukkotiedostoa, joten tee vaihe 3 valmiiksi toisen päivän aikana.</p>
-
-  <div class="laatikko">
-    <h3>Kun odotat vastausta tai jäät jälkeen</h3>
-    <p>Jos tarvitset vastauksen opettajalta, älä pysäytä työtä sen ajaksi. Kirjaa työkirjaukseen, mitä kysyit ja milloin. Jatka työtä, jonka voit tehdä ilman vastausta. Jos vastausta ei ole tullut seuraavan työpäivän alkuun mennessä, lähetä muistutus samaan viestikanavaan. Jos vastaus puuttuu vielä palautuspäivänä, palauta työ silti ja merkitse työkirjaukseen avoimeksi se kohta, joka odottaa vastausta.</p>
-    <p>Vertaa joka päivän lopussa suunnitelmaasi siihen, mitä sait tehtyä. Kirjoita työkirjaukseen, mitä suunnittelit ja mitä sait tehtyä. Jos olet jäljessä enemmän kuin puoli työpäivää, kerro siitä opettajalle samana päivänä: mitä siirrät ja milloin teet sen. Kaikki vaiheet ovat silti pakollisia.</p>
-  </div>
 
   <h3>Mitä tarvitset?</h3>
   <ul>
@@ -92,8 +99,21 @@
   <p class="huom">Jos jokin laite puuttuu tai et voi jakaa puhelimesi yhteyttä, kerro siitä opettajalle heti ensimmäisenä päivänä. Sovitte silloin lainalaitteesta tai siitä, että teet vaiheen 4 testin koululla. Et voi korvata testiä sillä, että kuvaat sen kirjallisesti.</p>
 
   <h3>Saako tekoälyä käyttää?</h3>
-  <p>Saat käyttää tekoälyä apuna. Kirjaa käyttö heti työkirjaukseesi. Työkirjaus on tekstitiedosto, jonka aloitat vaiheessa 1. Kirjoita siihen, mitä tekoälytyökalua käytit ja missä työvaiheessa. Kirjoita myös, mitä pyysit, mitkä tekoälyn ehdotukset otit käyttöön, mitkä hylkäsit ja miten tarkistit tuloksen. Anna tekoälylle vain tämän sivun kuvitteellista aineistoa, älä omia tietojasi.</p>
+  <p>Saat käyttää tekoälyä apuna. Kirjaa käyttö heti työkirjaukseesi. Työkirjaus on tekstitiedosto, jonka aloitat vaiheessa 1. Kirjoita siihen aina, kun käytät tekoälyä:</p>
+  <ul>
+    <li>mitä tekoälytyökalua käytit ja missä työvaiheessa</li>
+    <li>mitä pyysit</li>
+    <li>mitkä tekoälyn ehdotukset otit käyttöön ja mitkä hylkäsit</li>
+    <li>miten tarkistit tuloksen.</li>
+  </ul>
+  <p>Anna tekoälylle vain tämän sivun kuvitteellista aineistoa, älä omia tietojasi.</p>
   <p>Jos et käytä tekoälyä lainkaan, kirjoita työkirjaukseen: ”En käyttänyt tekoälyä.” Vaikka käyttäisit tekoälyä, teet testit itse. Näyttöpuhelussa opettaja pyytää sinua selittämään työsi ja tekemään siihen muutoksen, joten sinun pitää ymmärtää kaikki, minkä palautat.</p>
+
+  <div class="laatikko">
+    <h3>Kun odotat vastausta tai jäät jälkeen</h3>
+    <p>Jos tarvitset vastauksen opettajalta, älä pysäytä työtä sen ajaksi. Kirjaa työkirjaukseen, mitä kysyit ja milloin. Jatka työtä, jonka voit tehdä ilman vastausta. Jos vastausta ei ole tullut seuraavan työpäivän alkuun mennessä, lähetä muistutus samaan viestikanavaan. Jos vastaus puuttuu vielä palautuspäivänä, palauta työ silti ja merkitse työkirjaukseen avoimeksi se kohta, joka odottaa vastausta.</p>
+    <p>Vertaa joka päivän lopussa suunnitelmaasi siihen, mitä sait tehtyä. Kirjoita työkirjaukseen, mitä suunnittelit ja mitä sait tehtyä. Jos olet jäljessä enemmän kuin puoli työpäivää, kerro siitä opettajalle samana päivänä: mitä siirrät ja milloin teet sen. Kaikki vaiheet ovat silti pakollisia.</p>
+  </div>
 
   <details><summary>Miten näyttö arvioidaan?</summary>
     <p>Opettaja arvioi, miten osoitat tutkinnon osan ammattitaitovaatimukset. Ne ovat <a href="#osaaminen">sivun lopun taulukossa</a>. Arvosana annetaan ammatillisten perustutkintojen yleisellä asteikolla 1–5.</p>
@@ -112,7 +132,13 @@
 <section id="aloitus">
   <h2>1. Ota tukipyyntö vastaan ja suunnittele viikko</h2>
   <p class="aika">Arvioitu työaika: 2–3 tuntia.</p>
-  <p class="miksi"><strong>Miksi:</strong> Aloitat samalla tavalla kuin IT-tuessa oikeasti aloitetaan: luet pyynnön, kysyt asiakkaalta puuttuvat tiedot ja suunnittelet työn. Kun sinulla on suunnitelma, tiedät joka päivä, mitä teet seuraavaksi, ja ehdit pyytää apua ajoissa.</p>
+  <div class="lyhyesti">
+    <p><strong>Lyhyesti:</strong> Luet Masan tukipyynnön, sovit käytännön asiat opettajan kanssa, kysyt Masalta puuttuvat tiedot ennen klo 14.00 ja teet viikon suunnitelman.</p>
+    <p class="tallenna"><strong>Tallenna:</strong> työkirjaus näyttökansioon. Suunnitelma on sen alussa.</p>
+    <p class="valmis"><strong>Valmis, kun:</strong> olet sopinut opettajan kanssa viestikanavan, palautuksen ja näyttöpuhelun. Olet myös sopinut opettajan kanssa, miten näytät, että osaat tehdä reitittimen asetukset. Olet lähettänyt Masalle kysymyksesi, lukenut hänen vastauksensa ja lähettänyt viikon suunnitelman opettajalle.</p>
+  </div>
+  <p class="miksi"><strong>Miksi:</strong> IT-tuessa työ aloitetaan oikeastikin näin. Kun sinulla on suunnitelma, tiedät joka päivä, mitä teet seuraavaksi, ja ehdit pyytää apua ajoissa.</p>
+  <p class="tee-nain">Tee näin:</p>
   <ol>
     <li>Tee tietokoneellesi näyttökansio, johon tallennat kaiken tämän näytön työn. Lataa sitten <a href="tukipyynto.txt" download>Masan tukipyyntö</a> näyttökansioon ja lue se.</li>
     <li>Lataa <a href="tyokirjaus-pohja.txt" download>työkirjauksen pohja</a> ja tallenna se näyttökansioon nimellä työkirjaus. Kirjoitat siihen joka päivä, mitä teit, miten testasit, mitä jäi auki ja mitä lähteitä käytit. Kirjoita jokaisen merkinnän alkuun päivämäärä ja kellonaika. Kirjaa siihen myös tekoälyn käyttö.</li>
@@ -124,14 +150,19 @@
         <li>Milloin pidätte näyttöpuhelun ja millä kokoussovelluksella?</li>
       </ul>
     </li>
-    <li>Kotona tehtävissä vaiheissa et muuta oikean reitittimen asetuksia. Siksi osoitat yhden ammattitaitovaatimuksen tässä näytössä vain osittain. Vaatimus on <a href="#osaaminen">sivun lopun taulukon</a> viimeisellä rivillä. Vaatimuksen loppuosan osoitat jommallakummalla näistä tavoista:
+    <li>Sovi opettajan kanssa, miten näytät, että osaat tehdä reitittimen asetukset. Kotona tehtävissä vaiheissa et muuta oikean reitittimen asetuksia, joten näillä vaiheilla osoitat yhden ammattitaitovaatimuksen vain osittain. Vaatimus on <a href="#osaaminen">sivun lopun taulukon</a> viimeisellä rivillä. Loput osoitat jommallakummalla näistä tavoista:
       <ul>
         <li>Jos olet aiemmin tehnyt reitittimen asetukset itse, kerrot opettajalle, miten ne tehdään.</li>
         <li>Jos et ole tehnyt reitittimen asetuksia aiemmin, saat koululta reitittimen lainaan ja teet asetukset siihen.</li>
       </ul>
       Kerro opettajalle, kumpi tapa sopii sinulle, ja sopikaa, milloin teet sen.
     </li>
-    <li>Kirjoita Masalle viesti viestikanavaan ensimmäisenä päivänä ennen klo 14.00. Kerro, että olet aloittanut työn. Kysy häneltä vähintään kolme asiaa, joihin et löydä vastausta tukipyynnöstä. Kirjoita samat kysymykset myös työkirjaukseen. Jos viestikanavaa ei ole vielä sovittu, kirjoita viesti ensin työkirjaukseen ja lähetä se, kun kanava on sovittu. Jos aloitat työn vasta klo 14.00 jälkeen, kirjoita ja lähetä kysymyksesi silti ensin ja avaa Masan vastaus vasta sen jälkeen.</li>
+    <li>Kirjoita Masalle viesti viestikanavaan ensimmäisenä päivänä ennen klo 14.00. Kerro, että olet aloittanut työn. Kysy häneltä vähintään kolme asiaa, joihin et löydä vastausta tukipyynnöstä. Kirjoita samat kysymykset myös työkirjaukseen.
+      <ul>
+        <li>Jos viestikanavaa ei ole vielä sovittu, kirjoita viesti ensin työkirjaukseen ja lähetä se, kun kanava on sovittu.</li>
+        <li>Jos aloitat työn vasta klo 14.00 jälkeen, kirjoita ja lähetä kysymyksesi silti ensin ja avaa Masan vastaus vasta sen jälkeen.</li>
+      </ul>
+    </li>
     <li>Lue kaikki työvaiheet läpi. Tee sitten viikon suunnitelma työkirjauksen alkuun. Kirjoita suunnitelmaan:
       <ul>
         <li>mitä teet minäkin päivänä</li>
@@ -140,7 +171,7 @@
       </ul>
       Varaa uudelle tukipyynnölle aikaa sille päivälle, jonka aikataulusi näyttää. Lähetä suunnitelma opettajalle.
     </li>
-    <li>Masan vastaus aukeaa alla olevaan laatikkoon klo 14.00. Lue se ja kirjaa työkirjaukseen:
+    <li>Lue Masan vastaus, kun se aukeaa alla olevaan laatikkoon klo 14.00. Kirjaa työkirjaukseen:
       <ul>
         <li>mihin kysymyksiisi sait vastauksen</li>
         <li>mitä Masa kertoi, vaikka et kysynyt sitä</li>
@@ -148,20 +179,26 @@
       </ul>
     </li>
   </ol>
+  <p>Kun odotat Masan vastausta, siirry vaiheeseen 2 ja aloita ohjeiden vertailu. Älä arvaa, mitä Masa vastaa. Merkitse vertailutaulukkoon avoimeksi ne kohdat, joihin tarvitset hänen vastauksensa, ja täydennä ne, kun vastaus on auennut.</p>
   <div class="laatikko">
     <h3>Masan vastaus</h3>
     <div id="masan-vastaus" aria-live="polite"><p class="odottaa">Masan vastaus aukeaa tähän näyttösi ensimmäisenä päivänä klo 14.00.</p></div>
   </div>
-  <p class="valmis"><strong>Valmis, kun:</strong> olet sopinut opettajan kanssa viestikanavan, palautuksen ja näyttöpuhelun. Olet myös sopinut opettajan kanssa, miten näytät, että osaat tehdä reitittimen asetukset. Olet lähettänyt Masalle kysymyksesi, lukenut hänen vastauksensa ja lähettänyt viikon suunnitelman opettajalle.</p>
-  <p class="tallenna"><strong>Tallenna:</strong> työkirjaus näyttökansioon. Suunnitelma on sen alussa.</p>
-  <p>Kun odotat Masan vastausta, siirry vaiheeseen 2 ja aloita ohjeiden vertailu. Älä arvaa, mitä Masa vastaa. Merkitse vertailutaulukkoon avoimeksi ne kohdat, joihin tarvitset hänen vastauksensa, ja täydennä ne, kun vastaus on auennut.</p>
+  <p class="lopuksi">Lopuksi tarkista vaiheen alun laatikosta, että olet tehnyt kaiken, mitä kohdassa ”Valmis, kun” lukee.</p>
   <details><summary>Vihje: mistä tiedän, mitä Masalta pitää kysyä?</summary><p>Lue tukipyyntö uudelleen yksi virke kerrallaan. Mieti jokaisen virkkeen kohdalla, tiedätkö tarkalleen, mitä Masa tarkoittaa ja mitä hän haluaa lopputulokseksi. Jos joutuisit arvaamaan, kysy siitä.</p></details>
 </section>
 
 <section id="ohje">
   <h2>2. Kirjoita Masalle toimiva aloitusohje</h2>
   <p class="aika">Arvioitu työaika: 4–5 tuntia.</p>
-  <p class="miksi"><strong>Miksi:</strong> Toimistossa on kaksi aloitusohjetta, eikä kumpikaan kelpaa sellaisenaan. Vanhassa ohjeessa on neuvoja, jotka ovat tietoturvan kannalta vaarallisia, ja uudesta luonnoksesta puuttuu kohtia. Teet niistä yhden ohjeen, jonka avulla Masa pääsee aloittamaan työt ensimmäisenä päivänään.</p>
+  <div class="lyhyesti">
+    <p><strong>Lyhyesti:</strong> Vertaat toimiston kahta aloitusohjetta ja kirjoitat niistä yhden uuden. Pyydät jotakuta kokeilemaan ohjettasi, pyydät häneltä palautetta ja korjaat ohjeen sen perusteella.</p>
+    <p class="tallenna"><strong>Tallenna:</strong> vertailutaulukko ja ohjeen jokainen versio muokattavana tiedostona ja PDF-tiedostona näyttökansioon. Kopioi uusin muokattava versio myös varmuuskopiokansioon.</p>
+    <p class="valmis"><strong>Valmis, kun:</strong> vertailutaulukossa on ohjeiden jokainen kohta, joku toinen on kokeillut ohjettasi ja olet varmistanut, että saat ohjeen uusimman version takaisin varmuuskopiosta.</p>
+  </div>
+  <p class="miksi"><strong>Miksi:</strong> Toimistossa on kaksi aloitusohjetta, eikä kumpikaan kelpaa sellaisenaan. Vanhassa ohjeessa on neuvoja, jotka ovat tietoturvan kannalta vaarallisia, ja uudesta luonnoksesta puuttuu kohtia. Uuden ohjeesi avulla Masa pääsee aloittamaan työt ensimmäisenä päivänään.</p>
+  <p class="huom">Jos et saa ketään kokeilemaan ohjetta, kerro siitä opettajalle jo ensimmäisenä päivänä.</p>
+  <p class="tee-nain">Tee näin:</p>
   <ol>
     <li>Avaa <a href="aloitusohje-vanha.txt" target="_blank" rel="noopener">vanha ohje (versio 1)</a> ja <a href="aloitusohje-uusi.txt" target="_blank" rel="noopener">uusi luonnos (versio 2)</a>.</li>
     <li>Tee vertailutaulukko, jossa on yksi rivi ohjeiden jokaiselle numeroidulle kohdalle. Tee taulukkoon nämä sarakkeet:
@@ -173,13 +210,12 @@
       </ul>
     </li>
     <li>Merkitse taulukkoon kohdat, joita et pysty ratkaisemaan itse. Katso, kertooko Masan vastaus niistä. Jos ei kerro, jätä kohta avoimeksi ja kirjoita taulukkoon, mitä tietoa siitä puuttuu.</li>
-    <li>Osa kohdista valmistuu vasta myöhemmin:
+    <li>Merkitse vertailutaulukkoon keskeneräisiksi ne kohdat, jotka valmistuvat vasta myöhemmin. Kirjoita niihin nyt se, minkä jo tiedät. Merkitse samat kohdat keskeneräisiksi myös omaan ohjeeseesi, kun kirjoitat sen.
       <ul>
-        <li>Varayhteyden sekä kokoussovelluksen mikrofoni- ja kameraluvat testaat vaiheessa 4.</li>
+        <li>Varayhteyden testaat vaiheessa 4. Samassa vaiheessa testaat kokoussovelluksen mikrofoni- ja kameraluvat.</li>
         <li>Wi-Fi-verkon ja tulostimen ohjeet tarkistat vaiheessa 5.</li>
         <li>Vieraita koskevan kohdan teet uuden tukipyynnön tai vaiheen 5 yhteydessä sen mukaan, kumpi tulee ensin.</li>
       </ul>
-      Kirjoita näihin kohtiin nyt se, minkä jo tiedät, ja merkitse ne keskeneräisiksi.
     </li>
     <li>Kirjoita oma ohjeesi. Ohjeesi on versio 3, koska versiot 1 ja 2 ovat jo olemassa. Kirjoita ohjeen alkuun:
       <ul>
@@ -208,21 +244,25 @@
       </ul>
     </li>
   </ol>
-  <p class="valmis"><strong>Valmis, kun:</strong> vertailutaulukossa on ohjeiden jokainen kohta, joku toinen on kokeillut ohjettasi ja olet varmistanut, että saat ohjeen uusimman version takaisin varmuuskopiosta.</p>
-  <p class="tallenna"><strong>Tallenna:</strong> vertailutaulukko ja ohjeen jokainen versio muokattavana tiedostona ja PDF-tiedostona näyttökansioon. Kopioi uusin muokattava versio myös varmuuskopiokansioon.</p>
-  <p>Jos et saa ketään kokeilemaan ohjetta, kerro siitä opettajalle jo ensimmäisenä päivänä.</p>
   <p>Ohje ei ole vielä lopullinen. Täydennät sitä vaiheissa 4 ja 5 ja uuden tukipyynnön yhteydessä. Aina kun muutat ohjetta, tallennat siitä uuden version. Sen numero on yhtä suurempi kuin edellisen version.</p>
+  <p class="lopuksi">Lopuksi tarkista vaiheen alun laatikosta, että olet tehnyt kaiken, mitä kohdassa ”Valmis, kun” lukee.</p>
 </section>
 
 <section id="laitteet">
   <h2>3. Selvitä, mille laitteille pitää tehdä jotakin</h2>
-  <p class="aika">Arvioitu työaika: 6–7 tuntia. Tee tämä vaihe valmiiksi toisen päivän aikana.</p>
+  <p class="aika">Arvioitu työaika: 6–7 tuntia. Tee tämä vaihe valmiiksi toisen päivän aikana, koska tarvitset taulukkotiedostoa uudessa tukipyynnössä.</p>
+  <div class="lyhyesti">
+    <p><strong>Lyhyesti:</strong> Yhdistät laiterekisterin ja varaston havainnot yhteen taulukkotiedostoon kaavoilla, jotta tiedot päivittyvät itsestään. Teet Masalle toimenpidelistan eli listan laitteista, joille pitää tehdä jotakin, ja koonnin eli yhteenvedon koko toimiston laitteista.</p>
+    <p class="tallenna"><strong>Tallenna:</strong> taulukkotiedosto, jossa on kaksi lähdevälilehteä, työvälilehti, säännöt, toimenpidelista ja koonti.</p>
+    <p class="valmis"><strong>Valmis, kun:</strong> olet lähettänyt Masalle toimenpidelistan ja koonnin. Osaat näyttää, miltä lähdevälilehtien riveiltä mikä tahansa koonnin luku tulee, ja osaat kertoa, miksi jätit jonkin laitteen avoimeksi.</p>
+  </div>
   <p class="miksi"><strong>Miksi:</strong> Toimiston laiterekisterissä ja varaston inventaarioissa on samoista laitteista eri tietoja. Laiterekisteri on toimiston lista kaikista laitteista ja niiden tilasta. Inventaariossa varaston työntekijät käyvät laitteet läpi ja kirjaavat, missä tilassa ne ovat. Masa ei tiedä, mihin tietoon hän voi luottaa. Yhdistät tiedot niin, että hän näkee yhdestä taulukosta, mille laitteille pitää tehdä jotakin ja mitkä tiedot ovat vielä epävarmoja.</p>
+  <p class="tee-nain">Tee näin:</p>
   <ol>
     <li>Lataa <a href="laitelista.csv" download>laiterekisteri</a> ja <a href="varastohavainnot.csv" download>varaston inventaarioiden havainnot</a>. Tiedostot ovat CSV-tiedostoja eli tekstitiedostoja, joissa sarakkeet on erotettu puolipisteellä.
       <ul>
         <li>Luo taulukko-ohjelmassa uusi tiedosto. Sitä kutsutaan tässä taulukkotiedostoksi.</li>
-        <li>Tuo kumpikin CSV-tiedosto taulukkotiedostoon omalle välilehdelleen. Näitä kahta välilehteä kutsutaan tässä lähdevälilehdiksi.</li>
+        <li>Tuo kumpikin CSV-tiedosto taulukkotiedostoon omalle välilehdelleen. Näitä kahta välilehteä kutsutaan tässä lähdevälilehdiksi. Jos kaikki tiedot näkyvät yhdessä sarakkeessa tai ääkköset ovat rikki, katso vaiheen lopusta vihje ”Jos CSV-tiedosto aukeaa väärin”.</li>
         <li>Tallenna taulukkotiedosto taulukko-ohjelman omassa muodossa, esimerkiksi .xlsx.</li>
       </ul>
       Älä muuta lähdevälilehtiä, koska niissä on alkuperäiset tiedot.
@@ -241,7 +281,7 @@
         <li>Mitä teet havainnolle, jonka laitetunnusta ei ole rekisterissä?</li>
       </ul>
     </li>
-    <li>Tee työvälilehdelle taulukko, jossa rekisterin jokainen laite on omalla rivillään. Hae jokaiselle laitteelle se havainto, joka on sääntöjesi mukaan voimassa. Käytä hakukaavaa tai taulukko-ohjelman toimintoa, jolla taulukoita voi yhdistää. Älä yhdistä tietoja käsin laite kerrallaan, koska silloin toimenpidelista ja koonti eivät päivity itsestään, kun tiedot muuttuvat. Tarkista myös toiseen suuntaan: onko havainnoissa laitetunnuksia, joita ei ole rekisterissä?</li>
+    <li>Tee työvälilehdelle taulukko, jossa rekisterin jokainen laite on omalla rivillään. Hae jokaiselle laitteelle se havainto, joka on sääntöjesi mukaan voimassa. Käytä hakukaavaa tai taulukko-ohjelman toimintoa, jolla taulukoita voi yhdistää. Älä yhdistä tietoja käsin laite kerrallaan, koska silloin toimenpidelista ja koonti eivät päivity itsestään, kun tiedot muuttuvat. Tarkista myös toiseen suuntaan: onko havainnoissa laitetunnuksia, joita ei ole rekisterissä? Jos hakukaava ei löydä laitetta tai löytää väärän havainnon, katso vaiheen lopusta vihje ”Jos hakukaava ei löydä laitetta tai löytää väärän havainnon”.</li>
     <li>Merkitse jokaiselle laitteelle tarkistuksen tulos:
       <ul>
         <li><em>Varmistettu:</em> voimassa oleva havainto on sama kuin rekisterin tila.</li>
@@ -266,8 +306,7 @@
     </li>
     <li>Lähetä toimenpidelista ja koonti Masalle viestikanavaan. Kerro viestissä lyhyesti, mitkä tiedot ovat varmoja ja mitkä pitää vielä selvittää. Kerro myös, miten rajasit listan. Masa ei vastaa tähän viestiin.</li>
   </ol>
-  <p class="valmis"><strong>Valmis, kun:</strong> olet lähettänyt Masalle toimenpidelistan ja koonnin. Osaat näyttää, miltä lähdevälilehtien riveiltä mikä tahansa koonnin luku tulee, ja osaat kertoa, miksi jätit jonkin laitteen avoimeksi.</p>
-  <p class="tallenna"><strong>Tallenna:</strong> taulukkotiedosto, jossa on kaksi lähdevälilehteä, työvälilehti, säännöt, toimenpidelista ja koonti.</p>
+  <p class="lopuksi">Lopuksi tarkista vaiheen alun laatikosta, että olet tehnyt kaiken, mitä kohdassa ”Valmis, kun” lukee.</p>
   <details><summary>Vihje: jos CSV-tiedosto aukeaa väärin</summary><p>Jos kaikki tiedot näkyvät yhdessä sarakkeessa tai ääkköset ovat rikki, älä avaa tiedostoa kaksoisnapsauttamalla. Tuo se taulukko-ohjelman tuontitoiminnolla (Excelissä Tiedot ja sitten Tekstistä/CSV). Valitse erottimeksi puolipiste ja merkistöksi UTF-8.</p></details>
   <details><summary>Vihje: jos hakukaava ei löydä laitetta tai löytää väärän havainnon</summary>
     <p>Kokeile hakukaavaa ensin yhdellä laitetunnuksella. Jos kaava ei löydä laitetta, etsi laitetunnus havaintojen välilehdeltä Etsi-toiminnolla (Ctrl+F) ennen kuin merkitset laitteen avoimeksi. Vertaa laitetunnuksia merkki merkiltä: onko toisessa välilyönti, pieni kirjain tai ylimääräinen merkki? Kirjoitusasua korjaavia kaavoja ovat esimerkiksi POISTA.VÄLIT, ISOT ja VAIHDA (englanniksi TRIM, UPPER ja SUBSTITUTE).</p>
@@ -278,8 +317,14 @@
 <section id="yhteys">
   <h2>4. Testaa varayhteys ja kokoussovellus</h2>
   <p class="aika">Arvioitu työaika: 3–4 tuntia.</p>
+  <div class="lyhyesti">
+    <p><strong>Lyhyesti:</strong> Jaat puhelimesi yhteyden suojattuna tietokoneelle ja testaat kokoussovelluksen sen kautta. Etsit englanninkielisen tukiohjeen, aiheutat omalle koneellesi saman mikrofonivian kuin Masalla oli ja korjaat sen.</p>
+    <p class="tallenna"><strong>Tallenna:</strong> neljä kuvakaappausta (jaettu yhteys ja avattu sivu, kokoussovelluksen laiteasetukset, vika näkyvissä, vika korjattuna), työkirjauksen merkinnät ja aloitusohjeen uusi versio.</p>
+    <p class="valmis"><strong>Valmis, kun:</strong> sinulla on neljä kuvakaappausta, olet nähnyt Masan vian omalla koneellasi ja korjannut sen, ja aloitusohjeessa on testaamasi ohjeet varayhteydestä ja mikrofonista.</p>
+  </div>
   <p class="miksi"><strong>Miksi:</strong> Masa kysyy, mitä hän tekee, jos Wi-Fi katkeaa juuri ennen kokousta. Silloin hän voi käyttää varayhteytenä puhelimensa jaettua yhteyttä. Kokeilet yhteyden jakamista omilla laitteillasi, jotta ohjeesi perustuu testiin eikä arvaukseen. Samalla selvität, miksi kokoussovellus ei kuullut Masan mikrofonia.</p>
   <p class="huom">Tee tämä testi eri aikaan kuin näyttöpuhelu, koska puhelu katkeaa, kun tietokone vaihtaa verkkoa. Peitä kuvakaappauksista oma nimesi ja muut tiedot, joista sinut voi tunnistaa. Kokoussovelluksen testi kestää muutaman minuutin, joten se kuluttaa mobiilidataa vain vähän.</p>
+  <p class="tee-nain">Tee näin:</p>
   <ol>
     <li>Etsi puhelimen asetuksista yhteyden jakaminen (englanniksi hotspot). Sen nimi voi olla esimerkiksi Oma yleisyhteyspiste, Mobiilitukiasema tai Hotspot. Varmista kolme asiaa ennen kuin otat yhteyden jakamisen käyttöön:
       <ul>
@@ -310,8 +355,7 @@
     </li>
     <li>Täydennä aloitusohjeen kaksi keskeneräistä kohtaa: mitä Masa tekee, kun Wi-Fi katkeaa, ja missä järjestyksessä hän tarkistaa asiat, kun mikrofoni ei toimi. Kun kirjoitat tarkistusjärjestystä, käytä apuna englanninkielistä tukiohjetta, jonka löysit. Kirjaa työkirjaukseen, mitkä neuvot otit siitä ja mitkä jätit pois. Tallenna ohjeesta uusi versio: uusi tiedostonimi, PDF-tiedosto ja kopio varmuuskopiokansioon.</li>
   </ol>
-  <p class="valmis"><strong>Valmis, kun:</strong> sinulla on neljä kuvakaappausta, olet nähnyt Masan vian omalla koneellasi ja korjannut sen, ja aloitusohjeessa on testaamasi ohjeet varayhteydestä ja mikrofonista.</p>
-  <p class="tallenna"><strong>Tallenna:</strong> neljä kuvakaappausta (jaettu yhteys ja avattu sivu, kokoussovelluksen laiteasetukset, vika näkyvissä, vika korjattuna), työkirjauksen merkinnät ja aloitusohjeen uusi versio.</p>
+  <p class="lopuksi">Lopuksi tarkista vaiheen alun laatikosta, että olet tehnyt kaiken, mitä kohdassa ”Valmis, kun” lukee.</p>
   <details><summary>Vihje: jos yhteyden jakaminen tai mikrofonin estäminen ei onnistu</summary>
     <p>Tarkista yksi asia kerrallaan. Toimiiko mobiilidata puhelimessa? Näkyykö jaettu yhteys tietokoneen Wi-Fi-verkkojen listassa? Aukeaako verkkosivu, kun olet yhdistänyt tietokoneen? Kirjaa työkirjaukseen, mihin asti pääsit. Jos liittymäsi tai laitteesi asetukset estävät testin, kerro siitä opettajalle samana päivänä ja sopikaa, miten teet testin toisella tavalla.</p>
     <p>Mikrofonin luvat löytyvät Windowsissa kohdasta Asetukset, Tietosuoja ja suojaus, Mikrofoni. Macissa ne löytyvät kohdasta Järjestelmäasetukset, Tietosuoja ja suojaus, Mikrofoni. Nimet voivat vaihdella käyttöjärjestelmän version mukaan. Selaimessa sivuston luvat aukeavat osoiterivin vasemman reunan kuvakkeesta. Jos et pysty muuttamaan mikrofonin asetuksia tietokoneen asetuksista, käytä kokoussovellusta selaimessa ja estä mikrofoni selaimen asetuksista. Jos selaimenkin asetukset on lukittu, kirjaa se työkirjaukseen ja kerro opettajalle samana päivänä.</p>
@@ -323,7 +367,14 @@
 <section id="verkko">
   <h2>5. Selvitä, miten toimiston verkko on rakennettu ja suojattu</h2>
   <p class="aika">Arvioitu työaika: 5–6 tuntia.</p>
+  <div class="lyhyesti">
+    <p><strong>Lyhyesti:</strong> Piirrät kuvat toimiston verkosta ja kahdesta muusta verkosta. Kirjoitat verkkoselvityksen, jossa vertaat verkkoja ja listaat tärkeysjärjestyksessä asiat, jotka toimistossa pitää korjata. Selvität siinä myös, miksi toimiston tiedostopalvelu Tiimiarkisto ei aukea, ja ehdotat toimistolle kahta uudempaa toimintatapaa.</p>
+    <p class="tallenna"><strong>Tallenna:</strong> valokuvat kolmesta verkkokuvasta, verkkoselvitys ja aloitusohjeen uusi versio.</p>
+    <p class="valmis"><strong>Valmis, kun:</strong> kuvista näkee, mitä kautta tietokone pääsee internetiin ja mistä verkosta pääsee Tiimiarkistoon, ja verkkoselvityksessä on vertailu, korjauslista tärkeysjärjestyksessä, vastaus Masan tilanteeseen ja kaksi ehdotusta.</p>
+  </div>
   <p class="miksi"><strong>Miksi:</strong> Masa ja toimiston vieraat käyttävät toimiston verkkoa joka päivä. Edellisen IT-tukihenkilön muistiosta näet, miten verkko on rakennettu. Muistiosta näet myös, että moni asia on jäänyt hoitamatta. Kun piirrät verkosta kuvan ja käyt suojauksen läpi, osaat kertoa Masalle, mihin hän pääsee mistäkin verkosta ja mitkä asiat toimistossa pitää korjata ensin.</p>
+  <p class="huom">Jos käsin piirtäminen ei onnistu sinulta, sovi opettajan kanssa toinen tapa.</p>
+  <p class="tee-nain">Tee näin:</p>
   <ol>
     <li>Lue <a href="toimiston-verkko.txt" target="_blank" rel="noopener">toimiston verkkomuistio</a>. Piirrä sen perusteella kuva toimiston verkosta käsin paperille. Laatikot ja viivat riittävät. Kuvassa pitää näkyä laitteet, työverkko, vierasverkko ja yhteys internetiin. Merkitse kuvaan, mistä verkosta pääsee Tiimiarkistoon. Ota kuvasta valokuva.</li>
     <li>Piirrä samalla tavalla kaksi pienempää kuvaa. Ensimmäisessä on puhelimen jaettu yhteys, jota testasit vaiheessa 4. Toisessa on tavallinen kotiverkko, jossa on reititin ja muutama laite. Keksi kotiverkko itse. Älä piirrä omaa kotiverkkoasi, jotta et jaa kotisi tietoja.</li>
@@ -341,12 +392,10 @@
       </ul>
     </li>
     <li>Selvitä tämä Masan tilanne ja kirjoita vastaus verkkoselvitykseen. Vieraan kone avaa verkkosivut mutta ei Tiimiarkistoa. Myöhemmin Masan työkonekaan ei avaa Tiimiarkistoa, vaikka verkkosivut toimivat. Kumpi tilanne on normaali ja kumpi on vika? Kirjoita viasta kaksi mahdollista syytä ja se, minkä asian tarkistat ensin.</li>
-    <li>Mitä tässä näytössä käsiteltyjä asioita toimisto voisi hoitaa uudemmalla tavalla? Yksi esimerkki on kirjautuminen ilman salasanaa. Ehdota toimistolle kahta uudempaa tapaa. Ainakin toisen pitää olla jokin muu kuin kirjautuminen ilman salasanaa. Kirjoita verkkoselvitykseen kummastakin, mitä hyötyä siitä olisi ja missä tilanteessa se ei sopisi tälle toimistolle.</li>
+    <li>Ehdota toimistolle kahta uudempaa tapaa hoitaa asioita, joita tässä näytössä käsiteltiin. Ehdotukset voivat koskea eri asioita. Yksi esimerkki on kirjautuminen ilman salasanaa. Ainakin toisen ehdotuksesi pitää olla jokin muu kuin kirjautuminen ilman salasanaa. Kirjoita verkkoselvitykseen kummastakin, mitä hyötyä siitä olisi ja missä tilanteessa se ei sopisi tälle toimistolle.</li>
     <li>Täydennä aloitusohjeen Wi-Fi-verkkoa ja tulostinta koskevat kohdat. Jos vieraita koskeva kohta on vielä keskeneräinen, kirjoita se nyt. Jos teit sen jo uuden tukipyynnön yhteydessä, tarkista, että se vastaa verkkoselvitystäsi. Tallenna ohjeesta uusi versio: uusi tiedostonimi, PDF-tiedosto ja kopio varmuuskopiokansioon.</li>
   </ol>
-  <p class="valmis"><strong>Valmis, kun:</strong> kuvista näkee, mitä kautta tietokone pääsee internetiin ja mistä verkosta pääsee Tiimiarkistoon, ja verkkoselvityksessä on vertailu, korjauslista tärkeysjärjestyksessä, vastaus Masan tilanteeseen ja kaksi ehdotusta.</p>
-  <p class="tallenna"><strong>Tallenna:</strong> valokuvat kolmesta verkkokuvasta, verkkoselvitys ja aloitusohjeen uusi versio.</p>
-  <p>Jos käsin piirtäminen ei onnistu sinulta, sovi opettajan kanssa toinen tapa.</p>
+  <p class="lopuksi">Lopuksi tarkista vaiheen alun laatikosta, että olet tehnyt kaiken, mitä kohdassa ”Valmis, kun” lukee.</p>
   <details><summary>Sanasto: verkkomuistion laitteet</summary>
     <ul>
       <li><strong>Kuitupääte:</strong> operaattorin laite, johon valokuitu tulee talon ulkopuolelta.</li>
@@ -370,7 +419,13 @@
 <section id="luovutus">
   <h2>6. Viimeistele työkirjaus ja luovuta työ Masalle</h2>
   <p class="aika">Arvioitu työaika: 3–4 tuntia näyttöpuheluineen.</p>
+  <div class="lyhyesti">
+    <p><strong>Lyhyesti:</strong> Viimeistelet työkirjauksen, lähetät Masalle luovutusviestin, palautat työn opettajalle ja pidät näyttöpuhelun.</p>
+    <p class="valmis"><strong>Valmis, kun:</strong> olet lähettänyt Masalle luovutusviestin, opettajalla on kaikki tiedostot, näyttöpuhelu on pidetty ja olet kirjannut saamasi palautteen työkirjaukseen.</p>
+  </div>
   <p class="miksi"><strong>Miksi:</strong> Työ on valmis vasta, kun asiakas tietää, mitä hän sai, ja joku toinen pystyy jatkamaan siitä, mihin sinä jäit. Luovutuksessa kerrot Masalle lopputuloksen ja näytät opettajalle, että osaat tehdä ja selittää työsi itse.</p>
+  <p class="huom">Älä julkaise näytön aineistoa tai tekemiäsi tiedostoja verkossa. Älä laita mihinkään tiedostoon salasanoja tai henkilötietoja.</p>
+  <p class="tee-nain">Tee näin:</p>
   <ol>
     <li>Viimeistele työkirjaus. Tarkista, että siinä on jokaiselta päivältä, mitä teit, miten testasit, mitä jäi auki ja mitä lähteitä käytit. Tarkista myös, että tekoälyn käyttö on kirjattu ja että varmuuskopiokansiossa on aloitusohjeen uusin versio.</li>
     <li>Vertaa viikon suunnitelmaasi siihen, mitä oikeasti tapahtui. Kirjoita työkirjauksen loppuun, mikä meni suunnitelman mukaan, mikä muuttui ja mitä tekisit ensi kerralla toisin.</li>
@@ -414,8 +469,7 @@
     </li>
     <li>Kirjaa näyttöpuhelun jälkeen työkirjaukseen opettajalta saamasi palaute ja se, mitä tekisit sen perusteella toisin. Lähetä työkirjaus sen jälkeen opettajalle uudelleen.</li>
   </ol>
-  <p class="valmis"><strong>Valmis, kun:</strong> olet lähettänyt Masalle luovutusviestin, opettajalla on kaikki tiedostot, näyttöpuhelu on pidetty ja olet kirjannut saamasi palautteen työkirjaukseen.</p>
-  <p class="huom">Älä julkaise näytön aineistoa tai tekemiäsi tiedostoja verkossa. Älä laita mihinkään tiedostoon salasanoja tai henkilötietoja.</p>
+  <p class="lopuksi">Lopuksi tarkista vaiheen alun laatikosta, että olet tehnyt kaiken, mitä kohdassa ”Valmis, kun” lukee.</p>
 </section>
 
 <section id="osaaminen">
@@ -448,7 +502,7 @@
 </main>
 
 <footer><div class="footer-inner"><p>Tieto- ja viestintätekniikan perustutkinto · Tieto- ja viestintätekniikan perustehtävät · Näyttöprojektit</p></div></footer>
-<script src="lisapyynto.js"></script>
-<script src="ajastus.js"></script>
+<script src="lisapyynto.js?v=20261208"></script>
+<script src="ajastus.js?v=20261208"></script>
 </body>
 </html>
