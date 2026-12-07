@@ -442,7 +442,7 @@ window.PROJEKTIT = [
     "nimi": "Pientoimiston IT-tuki",
     "tyyppi": "ittuki",
     "tila": "vapaa",
-    "kuvaus": "Selvitä, miksi asiakas ei saa ohjetta auki, ja toimita toimiva tiedosto. Näytön voi tehdä kotona yhdellä tietokoneella.",
+    "kuvaus": "Valmistele uuden työntekijän työpiste, ratkaise kolme tukipyyntöä ja testaa työsi. Näytön voi tehdä kotona yhdellä tietokoneella.",
     "lukuvuosi": "",
     "viikot": "",
     "kesto": "2–3 työpäivää",
