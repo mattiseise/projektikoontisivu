@@ -436,5 +436,33 @@ window.PROJEKTIT = [
         "vaatimuksia": 7
       }
     ]
+  },
+  {
+    "slug": "pientoimiston-it-tuki",
+    "nimi": "Pientoimiston IT-tuki",
+    "tyyppi": "ittuki",
+    "tila": "vapaa",
+    "kuvaus": "Selvitä asiakkaan verkko- ja tulostusongelma testityöpisteellä. Testaa ratkaisu, luovuta työ asiakkaalle ja palauta yksi lyhyt työkirjaus.",
+    "lukuvuosi": "",
+    "viikot": "",
+    "kesto": "2–3 työpäivää",
+    "ryhma": "",
+    "tekniikat": [
+      "Työasema",
+      "Testiverkko",
+      "Tulostin"
+    ],
+    "sivusto": "https://mattiseise.github.io/projektikoontisivu/pientoimiston-it-tuki/",
+    "repo": "https://github.com/mattiseise/projektikoontisivu",
+    "kuva": "",
+    "tutkinto": "Tieto- ja viestintätekniikan perustutkinto",
+    "diaarinumero": "",
+    "vaatimuksia": 0,
+    "luovutus": "",
+    "tutkinnonOsat": [
+      {
+        "nimi": "Tieto- ja viestintätekniikan perustehtävät"
+      }
+    ]
   }
 ];
