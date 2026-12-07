@@ -3,7 +3,8 @@
    Opettaja antaa opiskelijalle aloituslinkin, jossa on näytön ensimmäinen päivä ja tarkiste:
        .../pientoimiston-it-tuki/?alku=2027-01-11&k=...
    Sivu laskee aloituspäivästä viisi työpäivää (lauantai ja sunnuntai jäävät väliin) ja
-   näyttää uuden tukipyynnön kolmantena työpäivänä klo 10.00. Linkissä voi olla myös
+   näyttää Masan vastauksen ensimmäisenä työpäivänä klo 14.00 ja
+   uuden tukipyynnön kolmantena työpäivänä klo 10.00. Linkissä voi olla myös
    poikkeava päivä uudelle tukipyynnölle (&lisa=2027-01-14).
    Linkki tehdään opettajan työkalulla. Jos päivämäärää muuttaa käsin, tarkiste ei enää täsmää.
    Selain muistaa aloituslinkin tiedot, joten sivun voi myöhemmin avata ilman linkkiä. */
@@ -14,6 +15,7 @@
   var PAIVIA = 5;
   var LISAPYYNNON_PAIVA = 3;
   var LISAPYYNNON_KELLO = 10;
+  var VASTAUKSEN_KELLO = 14;
   /* Tämän toteutuksen aikataulu. Sivu käyttää sitä, kun aloituslinkkiä ei ole annettu.
      Näyttö alkaa ti 8.12.2026, uusi tukipyyntö aukeaa to 10.12. klo 10.00 ja palautus on ma 14.12.
      Päivän "voimassa" jälkeen sivu ei enää käytä tätä aikataulua. */
@@ -67,6 +69,10 @@
   function paivana(d) { return VIIKONPAIVANA[d.getDay()] + " " + pvm(d); }
   function samaPaiva(a, b) {
     return a.getFullYear() === b.getFullYear() && a.getMonth() === b.getMonth() && a.getDate() === b.getDate();
+  }
+  function vastauksenHetki(alku) {
+    var paiva = tyopaiva(alku, 1);
+    return new Date(paiva.getFullYear(), paiva.getMonth(), paiva.getDate(), VASTAUKSEN_KELLO, 0, 0);
   }
   function lisapyynnonHetki(alku, lisa) {
     var paiva = lisa || tyopaiva(alku, LISAPYYNNON_PAIVA);
@@ -126,6 +132,10 @@
       var d = tyopaiva(alku, n);
       var rivi = elementti("li");
       rivi.appendChild(elementti("strong", "Päivä " + n + " · " + lyhyesti(d)));
+      if (n === 1) {
+        rivi.appendChild(document.createTextNode(
+          (nyt >= vastauksenHetki(alku) ? " Masan vastaus aukesi" : " Masan vastaus kysymyksiisi aukeaa") + " klo " + VASTAUKSEN_KELLO + ".00."));
+      }
       if (samaPaiva(d, hetki)) {
         listassa = true;
         rivi.appendChild(document.createTextNode(
@@ -168,6 +178,42 @@
     kohde.appendChild(elementti("p", teksti, "odottaa"));
   }
 
+  /* Masan vastaus vaiheen 1 kysymyksiin. Aukeaa painikkeesta, kun aika on tullut. */
+  function naytaVastaus(kohde, tila, nyt) {
+    if (kohde.getAttribute("data-auki") === "1") return;
+    tyhjenna(kohde);
+    var kello = " klo " + VASTAUKSEN_KELLO + ".00.";
+    if (!tila || tila.virhe) {
+      kohde.appendChild(elementti("p", "Masan vastaus aukeaa tähän näyttösi ensimmäisenä päivänä" + kello, "odottaa"));
+      return;
+    }
+    var hetki = vastauksenHetki(tila.alku);
+    if (nyt < hetki) {
+      kohde.appendChild(elementti("p", "Masan vastaus aukeaa tähän " + paivana(hetki) + kello, "odottaa"));
+      return;
+    }
+    kohde.appendChild(elementti("p", "Masa on vastannut. Avaa vastaus vasta, kun olet lähettänyt kysymyksesi Masalle ja kirjoittanut ne työkirjaukseen."));
+    var nappi = elementti("button", "Näytä Masan vastaus", "latausnappi");
+    nappi.type = "button";
+    nappi.addEventListener("click", function () {
+      var v;
+      try { v = pura(window.PIT_VASTAUS); } catch (e) { v = null; }
+      tyhjenna(kohde);
+      kohde.setAttribute("data-auki", "1");
+      if (!v) {
+        kohde.appendChild(elementti("p", "Masan vastauksen lataaminen ei onnistunut. Lataa sivu uudelleen. Jos se ei auta, kerro opettajalle."));
+        return;
+      }
+      var viesti = elementti("div", null, "viesti");
+      viesti.appendChild(elementti("p", "Lähettäjä: " + v.lahettaja, "viesti-lahettaja"));
+      v.viesti.forEach(function (kappale) { viesti.appendChild(elementti("p", kappale)); });
+      kohde.appendChild(viesti);
+    });
+    var rivi = elementti("p");
+    rivi.appendChild(nappi);
+    kohde.appendChild(rivi);
+  }
+
   function naytaLisapyynto(kohde) {
     var p;
     try { p = pura(window.PIT_LISAPYYNTO); } catch (e) { p = null; }
@@ -205,6 +251,7 @@
   function kaynnista() {
     var aikataulu = document.getElementById("aikataulu");
     var lisapyynto = document.getElementById("lisapyynto-sisalto");
+    var vastaus = document.getElementById("masan-vastaus");
     if (!aikataulu || !lisapyynto) return;
 
     var tila = null;
@@ -230,16 +277,21 @@
       var nyt = new Date();
       var hetki = kelpaa ? lisapyynnonHetki(tila.alku, tila.lisa) : null;
       naytaAikataulu(aikataulu, tila, hetki, nyt);
-      if (nakyvissa) return;
-      if (hetki && nyt >= hetki) {
-        nakyvissa = true;
-        naytaLisapyynto(lisapyynto);
-        return;
+      if (vastaus) naytaVastaus(vastaus, tila, nyt);
+      if (!nakyvissa) {
+        if (hetki && nyt >= hetki) {
+          nakyvissa = true;
+          naytaLisapyynto(lisapyynto);
+        } else {
+          naytaOdotus(lisapyynto, tila, hetki);
+        }
       }
-      naytaOdotus(lisapyynto, tila, hetki);
-      if (hetki) {
-        window.clearTimeout(ajastin);
-        ajastin = window.setTimeout(paivita, Math.min(hetki - nyt + 1000, 6 * 60 * 60 * 1000));
+      /* Päivitä näkymä uudelleen, kun seuraava ajastettu hetki tulee. */
+      var seuraavat = kelpaa ? [vastauksenHetki(tila.alku), hetki].filter(function (h) { return h > nyt; }) : [];
+      window.clearTimeout(ajastin);
+      if (seuraavat.length) {
+        var lahin = Math.min.apply(null, seuraavat.map(function (h) { return h - nyt; }));
+        ajastin = window.setTimeout(paivita, Math.min(lahin + 1000, 6 * 60 * 60 * 1000));
       }
     }
     paivita();
@@ -248,7 +300,7 @@
 
   if (typeof module !== "undefined" && module.exports) {
     module.exports = { luePaiva: luePaiva, tyopaiva: tyopaiva, lisapyynnonHetki: lisapyynnonHetki, pura: pura,
-      paivana: paivana, lyhyesti: lyhyesti, tarkiste: tarkiste, tulkitse: tulkitse };
+      paivana: paivana, lyhyesti: lyhyesti, tarkiste: tarkiste, tulkitse: tulkitse, vastauksenHetki: vastauksenHetki };
   } else if (document.readyState === "loading") {
     document.addEventListener("DOMContentLoaded", kaynnista);
   } else {

@@ -13,7 +13,15 @@ Päivä 5:
 
 Näiden vaiheiden pitää olla valmiina päivän 2 lopussa:
 Näiden vaiheiden pitää olla valmiina päivän 4 lopussa:
-Milloin tarvitsen opettajaa tai Masaa:
+Milloin tarvitsen opettajaa:
+
+
+KYSYMYKSET MASALLE (vaihe 1)
+
+Kysymykseni Masalle (kirjoita ennen kuin avaat Masan vastauksen):
+Mihin kysymyksiini sain vastauksen:
+Mitä Masa kertoi, vaikka en kysynyt sitä:
+Mikä jäi avoimeksi:
 
 
 PÄIVÄN MERKINNÄT
@@ -40,4 +48,5 @@ LOPUKSI (vaihe 6)
 Mikä meni suunnitelman mukaan, mikä muuttui ja mitä tekisin toisin:
 Mitkä asiat osaan hyvin, mitä pitää vielä harjoitella ja miten kehitän osaamistani:
 Miten toimiston IT-tukea kannattaisi parantaa ja miksi:
-Masan palaute ja mitä muutin sen perusteella (tai miksi en muuttanut mitään):
+Ohjeen kokeilijan palaute ja mitä muutin sen perusteella (tai miksi en muuttanut mitään):
+Opettajan palaute näyttöpuhelussa ja mitä tekisin sen perusteella toisin:
