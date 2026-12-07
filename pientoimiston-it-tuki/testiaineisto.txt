@@ -1,21 +1,13 @@
 PIENTOIMISTON IT-TUKI — kuvitteellinen aineisto
-Kaikki nimet, laitteet ja pyynnöt ovat harjoitusta. Älä lisää oikeita henkilötietoja tai tunnuksia. Älä avaa oikeita epäilyttäviä liitteitä.
+Käytä vain harjoituksen tietoja. Älä liitä tunnuksia, henkilöstötietoja tai oikeita laitetunnisteita.
 
 Miran viesti
-”Aloitan maanantaina myynnin tiimissä. Työkoneella selain aukeaa, mutta sisäinen palvelu ja tulostus eivät toimi. Jaettua aloitusohjetta on kaksi eri versiota. En tiedä kumpaa käytän. Torstaina toimistolle tulee myös vierailija omalla tabletilla. Voisitko laittaa nämä kuntoon?”
+”Aloitan maanantaina myynnin tiimissä. Sain kaksi eri aloitusohjetta. Laitelistakin näyttää ruudullani pelkältä tekstiltä, ja tarvitsisin siitä tiimin oman näkymän. Etäpalaverissa sovellus ei kuullut mikkiäni enkä tiedä, saako se käyttää kameraakin. Voitko auttaa?”
 
-Työtila ja laitteet
-- Työkone, vierailijan tabletti, reititin, sisäinen palvelu ja verkkotulostin Harjoitusprintti HP-01 (kuvitteellinen).
-- Työverkossa ovat sisäinen palvelu ja tulostin. Vieraille on erillinen verkko.
-- Vastuuhenkilö hoitaa henkilöstöasiat. Mira tarvitsee työntekijän aloitusohjeen. Tarkista opettajalta, saako vierailija käyttää sisäistä palvelua ja tarvitseeko hän aloitusohjeen.
-- Työkone ilmoittaa tulostimesta: ”Tulostinta ei löydy tai ohjain puuttuu.” Ohjaimen tunnistamiseen et tarvitse oikeaa laitemallia.
-- Erillisessä, kuvitteellisessa viestissä tuntematon lähettäjä tarjoaa liitettä ”Nopea_tulostinkorjaus”. Harjoituksessa ei ole oikeaa liitettä.
+Aloitusohje, versio 1 / vanha
+”Avaa Tiimiarkisto. Lähetä tukipyynnöt siihen osoitteeseen, josta sait tämän tiedoston. Jos sovellus pyytää kameraa, hyväksy lupa.”
 
-Vanha ohje — versio 1
-”Aloita työ avaamalla Tiimiarkisto. Käytä vierailijoiden kanssa samaa verkkoa kuin työpiste. Jos tulostus ei toimi, kokeile uudestaan myöhemmin.”
+Aloitusohje, versio 2 / uudempi
+”Avaa työntekijöiden Yhteinen työ -palvelu. Lähetä tukipyynnöt sovittuun tukikanavaan. Kerro, mitä olit tekemässä ja mitä ruudulla näkyi. Älä lisää tukipyyntöön salasanoja tai asiakkaan henkilötietoja.”
 
-Uudempi ohje — versio 2
-”Avaa työntekijöiden Yhteinen työ -palvelu. Käytä vierailijalle osoitettua erillistä verkkoa. Jos jokin ei toimi, avaa tukipyyntö: kerro laitteen nimi, mitä teit ja mitä ruudulla näkyi. Älä lisää salasanoja tai asiakkaan henkilötietoja.”
-
-Henkilöstöaineiston harjoitusmerkintä
-KUVITTEELLINEN. Nimiä tai muita tietoja ei ole mukana. Merkintä tarkoittaa kansiota, jonka sisältö kuuluu ainoastaan vastuuhenkilölle.
+Tarkista asiakkaalta ennen ratkaisua, mitkä laitteet hänen pitää nähdä listassa ja mitä hänen täytyy tehdä listalla. Selvitä myös, mitä kokoussovellusta hän käyttää ja tarvitaanko ääntä, kuvaa vai molempia. Opettaja toimii asiakkaana. Henkilöstöaineiston harjoitusmerkintä tarkoittaa sisältöä, jota tavallinen työntekijä ei saa avata.
