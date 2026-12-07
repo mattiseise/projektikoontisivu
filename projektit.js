@@ -442,15 +442,15 @@ window.PROJEKTIT = [
     "nimi": "Pientoimiston IT-tuki",
     "tyyppi": "ittuki",
     "tila": "vapaa",
-    "kuvaus": "Selvitä asiakkaan verkko- ja tulostusongelma testityöpisteellä. Testaa ratkaisu, luovuta työ asiakkaalle ja palauta yksi lyhyt työkirjaus.",
+    "kuvaus": "Selvitä, miksi asiakas ei saa ohjetta auki, ja toimita toimiva tiedosto. Näytön voi tehdä kotona yhdellä tietokoneella.",
     "lukuvuosi": "",
     "viikot": "",
     "kesto": "2–3 työpäivää",
     "ryhma": "",
     "tekniikat": [
-      "Työasema",
-      "Testiverkko",
-      "Tulostin"
+      "Tietokone",
+      "Selain",
+      "PDF"
     ],
     "sivusto": "https://mattiseise.github.io/projektikoontisivu/pientoimiston-it-tuki/",
     "repo": "https://github.com/mattiseise/projektikoontisivu",

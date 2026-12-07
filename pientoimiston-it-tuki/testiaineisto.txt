@@ -1,0 +1,13 @@
+Testiaineisto – kuvitteellinen pientoimisto
+
+Asiakas tarvitsee henkilöstölle yhden sivun ohjeen yhteiseen etäpalaveriin.
+Hänen käyttämässään sovelluksessa alkuperäinen tiedosto ei avaudu.
+Hän pyytää selkeästi nimettyä PDF-tiedostoa.
+
+Ohjeen asiasisältö:
+- Avaa opettajan tai asiakkaan antama kokouslinkki.
+- Tarkista mikrofoni ennen liittymistä.
+- Pidä mikrofoni mykistettynä, kun et puhu.
+- Kirjoita kysymys tarvittaessa kokouksen keskusteluun.
+
+Tämä on testiaineisto. Älä lisää oikeita nimiä, yhteystietoja tai linkkejä.
