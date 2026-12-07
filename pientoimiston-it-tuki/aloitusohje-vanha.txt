@@ -1,0 +1,5 @@
+ALOITUSOHJE v1 — vanha / vertailuun, ei käyttöön
+1. Avaa Tiimiarkisto ja etsi tiimisi kansio.
+2. Lähetä tukipyyntö vastaamalla viestiin, jossa sait ohjeen. Liitä koko ruudun kuva.
+3. Jos kokoussovellus pyytää kameraa tai mikrofonia, salli molemmat pysyvästi.
+4. Jos Wi-Fi ei toimi, odota että yhteys palautuu. Varayhteydestä ei ole ohjetta.

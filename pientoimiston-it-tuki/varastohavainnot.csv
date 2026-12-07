@@ -1,0 +1,14 @@
+﻿Tunnus;Havaittu tila;Havainnon kuvaus
+D101;Käytössä;Luovutettu
+D102;Palautettava;Odottaa noutoa
+D103;Huoltoon;Kuva katkeaa
+D103;Huoltoon;Kuva katkeaa
+D104;Varalla;Varastossa
+D105;Käytössä;Työpisteellä
+D106;Käytössä;Näkyy inventaarion merkinnässä
+D107;Varalla;Varastossa
+D109;Käytössä;Luovutettu
+D110;Palautettava;Odottaa noutoa
+D111;Varalla;Varastossa
+D112;Huoltoon;Virtaliitäntä löysä
+D999;Huoltoon;Havaittu laite ilman rekisterivastinetta

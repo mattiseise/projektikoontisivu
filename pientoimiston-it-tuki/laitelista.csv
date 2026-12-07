@@ -1,10 +1,13 @@
-﻿Laite;Luokka;Tila;Tiimi
-Kuuloke 01;Ääni;Käytössä;Myynti
-Näyttö 03;Näyttö;Palautettava;Tuki
-Kamera 02;Kuva;Huoltoon;Myynti
-Kuuloke 03;Ääni;Varalla;Tuki
-Näyttö 02;Näyttö;Käytössä;Tuki
-Mikrofoni 01;Ääni;Palautettava;Myynti
-Kamera 05;Kuva;Varalla;Tuki
-Näyttö 07;Näyttö;Huoltoon;Myynti
-Kuuloke 07;Ääni;Käytössä;Myynti
+﻿Tunnus;Laite;Tila;Tiimi
+D101;Kuuloke;Käytössä;Myynti
+D102;Näyttö;Palautettava;Tuki
+D103;Kamera;Huoltoon;Myynti
+D104;Kuuloke;Varalla;Tuki
+D105;Näyttö;Käytössä;Tuki
+D106;Mikrofoni;Palautettava;Myynti
+D107;Kamera;Varalla;Tuki
+D108;Näyttö;Huoltoon;Myynti
+D109;Kuuloke;Käytössä;Myynti
+D110;Telakka;Palautettava;Myynti
+D111;Hiiri;Varalla;Myynti
+D112;Näyttö;Huoltoon;Tuki

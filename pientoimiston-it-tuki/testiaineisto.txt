@@ -1,13 +1,6 @@
-PIENTOIMISTON IT-TUKI — kuvitteellinen aineisto
-Käytä vain harjoituksen tietoja. Älä liitä tunnuksia, henkilöstötietoja tai oikeita laitetunnisteita.
+PIENTOIMISTON IT-TUKI — kuvitteellinen tukipyyntö
 
-Miran viesti
-”Aloitan maanantaina myynnin tiimissä. Sain kaksi eri aloitusohjetta. Laitelistakin näyttää ruudullani pelkältä tekstiltä, ja tarvitsisin siitä tiimin oman näkymän. Etäpalaverissa sovellus ei kuullut mikkiäni enkä tiedä, saako se käyttää kameraakin. Voitko auttaa?”
+Mira / myynti
+Aloitan maanantaina. Löysin kaksi aloitusohjetta, mutta en tiedä mitä niistä pitäisi seurata. Tarvitsen listan myynnin laitteista, joille pitää tehdä jotakin. Varaston lista ja laiterekisteri eivät näytä samoja tietoja. Viime kokouksessa sovellus ei kuullut mikkiäni ja pyysi myös kameran lupaa. Mitäs teen, jos Wi-Fi katkeaa juuri ennen seuraavaa kokousta?
 
-Aloitusohje, versio 1 / vanha
-”Avaa Tiimiarkisto. Lähetä tukipyynnöt siihen osoitteeseen, josta sait tämän tiedoston. Jos sovellus pyytää kameraa, hyväksy lupa.”
-
-Aloitusohje, versio 2 / uudempi
-”Avaa työntekijöiden Yhteinen työ -palvelu. Lähetä tukipyynnöt sovittuun tukikanavaan. Kerro, mitä olit tekemässä ja mitä ruudulla näkyi. Älä lisää tukipyyntöön salasanoja tai asiakkaan henkilötietoja.”
-
-Tarkista asiakkaalta ennen ratkaisua, mitkä laitteet hänen pitää nähdä listassa ja mitä hänen täytyy tehdä listalla. Selvitä myös, mitä kokoussovellusta hän käyttää ja tarvitaanko ääntä, kuvaa vai molempia. Opettaja toimii asiakkaana. Henkilöstöaineiston harjoitusmerkintä tarkoittaa sisältöä, jota tavallinen työntekijä ei saa avata.
+Varmista minulta, mitä laitteita haluan listalle, kumpaa laitetta kokouksessa oikeasti tarvitaan ja missä tukipyyntö tehdään. Opettaja toimii Mirana.

@@ -1,0 +1,5 @@
+ALOITUSOHJE v2 — uudempi luonnos / ei hyväksytty
+1. Avaa henkilöstön Yhteinen työ -palvelu ja valitse oman tiimisi näkymä.
+2. Lähetä tukipyyntö sovittuun tukikanavaan. Kuvaa mitä yritit ja mitä tapahtui. Älä lisää tunnuksia tai asiakastietoja.
+3. Tarkista kokoussovelluksesta valittu laite. Lupaohje puuttuu.
+4. Puhelimen yhteyden jakamista voi kokeilla. Luonnos ei kerro, miten yhteys testataan tai suljetaan. Sisäisen palvelun toimivuutta ei ole varmistettu.
