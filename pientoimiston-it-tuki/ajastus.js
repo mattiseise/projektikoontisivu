@@ -5,7 +5,7 @@
    Sivu laskee aloituspäivästä viisi työpäivää (lauantai ja sunnuntai jäävät väliin) ja
    näyttää Masan vastauksen ensimmäisenä työpäivänä klo 14.00 ja
    uuden tukipyynnön kolmantena työpäivänä klo 10.00. Linkissä voi olla myös
-   poikkeava päivä uudelle tukipyynnölle (&lisa=2027-01-14).
+   poikkeava päivä uudelle tukipyynnölle (&lisa=2027-01-14): näytön päivä 3 tai 4.
    Linkki tehdään opettajan työkalulla. Jos päivämäärää muuttaa käsin, tarkiste ei enää täsmää.
    Selain muistaa aloituslinkin tiedot, joten sivun voi myöhemmin avata ilman linkkiä. */
 (function () {
@@ -84,7 +84,7 @@
     var alku = luePaiva(alkuTeksti);
     var lisa = lisaTeksti ? luePaiva(lisaTeksti) : null;
     if (!alku || (lisaTeksti && !lisa) || k !== tarkiste(alkuTeksti, lisaTeksti)) return { virhe: true };
-    if (lisa && (onViikonloppu(lisa) || lisa < tyopaiva(alku, 1))) return { virhe: true };
+    if (lisa && !samaPaiva(lisa, tyopaiva(alku, 3)) && !samaPaiva(lisa, tyopaiva(alku, 4))) return { virhe: true };
     return { alku: alku, lisa: lisa };
   }
 
@@ -120,7 +120,7 @@
       return;
     }
     if (tila.virhe) {
-      kohde.appendChild(elementti("p", "Aloituslinkki ei kelpaa. Pyydä opettajalta uusi linkki.", "aikataulu-tila"));
+      kohde.appendChild(elementti("p", "Aloituslinkki ei kelpaa. Pyydä opettajalta uusi linkki. Jos aloituslinkissä on uudelle tukipyynnölle oma päivä, sen pitää olla näytön kolmas tai neljäs työpäivä.", "aikataulu-tila"));
       return;
     }
     var alku = tila.alku;
@@ -192,7 +192,7 @@
       kohde.appendChild(elementti("p", "Masan vastaus aukeaa tähän " + paivana(hetki) + kello, "odottaa"));
       return;
     }
-    kohde.appendChild(elementti("p", "Masa on vastannut. Avaa vastaus vasta, kun olet lähettänyt kysymyksesi Masalle ja kirjoittanut ne työkirjaukseen."));
+    kohde.appendChild(elementti("p", "Masa on vastannut. Kirjaa kysymyksesi työkirjaukseen ennen kuin avaat vastauksen. Jos viestikanava on jo sovittu, lähetä kysymykset ensin Masalle."));
     var nappi = elementti("button", "Näytä Masan vastaus", "latausnappi");
     nappi.type = "button";
     nappi.addEventListener("click", function () {
