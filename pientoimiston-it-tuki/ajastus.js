@@ -3,7 +3,7 @@
    Opettaja antaa opiskelijalle aloituslinkin, jossa on näytön ensimmäinen päivä ja tarkiste:
        .../pientoimiston-it-tuki/?alku=2027-01-11&k=...
    Sivu laskee aloituspäivästä viisi työpäivää (lauantai ja sunnuntai jäävät väliin) ja
-   näyttää uuden tukipyynnön kolmantena työpäivänä klo 9.00. Linkissä voi olla myös
+   näyttää uuden tukipyynnön kolmantena työpäivänä klo 10.00. Linkissä voi olla myös
    poikkeava päivä uudelle tukipyynnölle (&lisa=2027-01-14).
    Linkki tehdään opettajan työkalulla. Jos päivämäärää muuttaa käsin, tarkiste ei enää täsmää.
    Selain muistaa aloituslinkin tiedot, joten sivun voi myöhemmin avata ilman linkkiä. */
@@ -13,7 +13,11 @@
   var TALLENNUS = "pientoimiston-it-tuki.aloitus";
   var PAIVIA = 5;
   var LISAPYYNNON_PAIVA = 3;
-  var LISAPYYNNON_KELLO = 9;
+  var LISAPYYNNON_KELLO = 10;
+  /* Tämän toteutuksen aikataulu. Sivu käyttää sitä, kun aloituslinkkiä ei ole annettu.
+     Näyttö alkaa ti 8.12.2026, uusi tukipyyntö aukeaa to 10.12. klo 10.00 ja palautus on ma 14.12.
+     Päivän "voimassa" jälkeen sivu ei enää käytä tätä aikataulua. */
+  var OLETUS = { alku: "2026-12-08", lisa: "", voimassa: "2026-12-20" };
   var AVAIN = "pientoimisto-it-tuki";
   var VIIKONPAIVAT = ["su", "ma", "ti", "ke", "to", "pe", "la"];
   var VIIKONPAIVANA = ["sunnuntaina", "maanantaina", "tiistaina", "keskiviikkona", "torstaina", "perjantaina", "lauantaina"];
@@ -125,7 +129,7 @@
       if (samaPaiva(d, hetki)) {
         listassa = true;
         rivi.appendChild(document.createTextNode(
-          (nyt >= hetki ? " Miralta tuli uusi tukipyyntö" : " Miralta tulee uusi tukipyyntö") + kello));
+          (nyt >= hetki ? " Masalta tuli uusi tukipyyntö" : " Masalta tulee uusi tukipyyntö") + kello));
       }
       if (n === PAIVIA) {
         rivi.appendChild(document.createTextNode(
@@ -159,8 +163,8 @@
   function naytaOdotus(kohde, tila, hetki) {
     tyhjenna(kohde);
     var teksti = tila && !tila.virhe
-      ? "Tämä kohta aukeaa " + paivana(hetki) + " klo " + LISAPYYNNON_KELLO + ".00. Silloin näet tässä Miran viestin ja työvaiheen ohjeet."
-      : "Tämä kohta aukeaa aikataulussa mainittuna päivänä klo " + LISAPYYNNON_KELLO + ".00. Silloin näet tässä Miran viestin ja työvaiheen ohjeet.";
+      ? "Tämä kohta aukeaa " + paivana(hetki) + " klo " + LISAPYYNNON_KELLO + ".00. Silloin näet tässä Masan viestin ja työvaiheen ohjeet."
+      : "Tämä kohta aukeaa aikataulussa mainittuna päivänä klo " + LISAPYYNNON_KELLO + ".00. Silloin näet tässä Masan viestin ja työvaiheen ohjeet.";
     kohde.appendChild(elementti("p", teksti, "odottaa"));
   }
 
@@ -213,6 +217,10 @@
     } else {
       var t = lueTallennettu();
       if (t) tila = tulkitse(t.alku, t.lisa || "", t.k || "");
+      var voimassa = luePaiva(OLETUS.voimassa);
+      if ((!tila || tila.virhe) && voimassa && new Date() < new Date(voimassa.getFullYear(), voimassa.getMonth(), voimassa.getDate() + 1)) {
+        tila = { alku: luePaiva(OLETUS.alku), lisa: OLETUS.lisa ? luePaiva(OLETUS.lisa) : null };
+      }
     }
     var kelpaa = tila && !tila.virhe;
     var nakyvissa = false;
