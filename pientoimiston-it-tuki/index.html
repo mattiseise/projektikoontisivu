@@ -8,38 +8,41 @@
 <link rel="icon" href="../kuvat/favicon.svg">
 <link rel="stylesheet" href="../koonti.css">
 <style>
+/* Näyttösivun omat tyylit. Värit ja fontit tulevat tiedostosta ../koonti.css (Business Collegen design system). */
 .naytto-ohje { max-width: 760px; margin: auto; padding: 1.2rem 1rem 2.5rem; }
-.naytto-ohje section { margin: 2.4rem 0; }
-.naytto-ohje h2 { margin-bottom: .6rem; }
-.naytto-ohje h3 { margin: 1.4rem 0 .4rem; font-size: 1.05rem; }
+.naytto-ohje section { margin: 2.6rem 0; }
+.naytto-ohje h2 { margin-bottom: .7rem; font-size: clamp(1.5rem, 3.4vw, 2rem); }
+.naytto-ohje h3 { margin: 1.4rem 0 .4rem; font-family: var(--font-sans); font-size: 1.08rem; font-weight: 500; letter-spacing: 0; line-height: 1.3; }
 .naytto-ohje li, .naytto-ohje p { line-height: 1.6; }
 .naytto-ohje li + li { margin-top: .55rem; }
 .naytto-ohje li ul { margin-top: .4rem; }
 .naytto-ohje li ul li + li { margin-top: .2rem; }
-.naytto-ohje a { text-decoration: underline; }
-.naytto-ohje details { background: #fff; color: #152223; border: 1px solid #9db8ba; border-radius: .65rem; margin: .75rem 0; padding: .85rem 1rem; }
-.naytto-ohje summary { font-weight: 700; cursor: pointer; }
-.naytto-ohje :focus-visible { outline: 3px solid #137582; outline-offset: 3px; }
-.naytto-ohje .miksi { background: #eef6f4; color: #152223; border-left: 4px solid #125650; padding: .7rem .9rem; border-radius: 0 .5rem .5rem 0; }
-.naytto-ohje .aika { color: #3d4a4b; font-size: .95rem; margin: 0 0 .6rem; }
+.naytto-ohje details { background: var(--valkoinen); color: var(--ink); border: var(--line-w) solid var(--line); margin: .75rem 0; padding: .85rem 1rem; transition: border-color .2s ease; }
+.naytto-ohje details[open], .naytto-ohje details:hover { border-color: var(--line-strong); }
+.naytto-ohje summary { font-weight: 700; color: var(--luumu); cursor: pointer; }
+.naytto-ohje .miksi { background: var(--hiekka); color: var(--ink); padding: .8rem 1rem; }
+.naytto-ohje .miksi strong, .naytto-ohje .valmis strong, .naytto-ohje .tallenna strong { color: var(--luumu); }
+.naytto-ohje .aika { color: var(--ink-soft); font-size: .95rem; font-weight: 500; margin: 0 0 .6rem; }
 .naytto-ohje .valmis, .naytto-ohje .tallenna { margin: .6rem 0; }
-.naytto-ohje .huom { background: #fff6e0; color: #2b2410; border: 1px solid #d9b65a; border-radius: .65rem; padding: .7rem .9rem; }
-.naytto-ohje .laatikko { background: #fff; color: #152223; border: 1px solid #9db8ba; border-radius: .65rem; padding: .85rem 1rem; margin: 1rem 0; }
+.naytto-ohje .huom { background: var(--laventeli); color: var(--ink); padding: .8rem 1rem; }
+.naytto-ohje .laatikko { background: var(--valkoinen); color: var(--ink); border: var(--line-w) solid var(--line-strong); padding: .9rem 1.1rem; margin: 1rem 0; }
 .naytto-ohje .laatikko h3 { margin-top: .2rem; }
 .naytto-ohje .tyovaiheet a { display: inline-block; padding: .15rem 0; }
 .aikataulu-lista { padding-left: 0; list-style: none; }
 .aikataulu-lista .tanaan { font-weight: 700; }
-.aikataulu-tila { font-weight: 700; }
-.naytto-ohje .odottaa { background: #f1f1f4; color: #26262c; border: 1px dashed #5f5f6e; border-radius: .65rem; padding: .85rem 1rem; }
-.naytto-ohje .viesti { background: #fff; color: #152223; border: 1px solid #9db8ba; border-radius: .65rem; padding: .4rem 1rem; margin: .8rem 0; }
-.naytto-ohje .viesti-lahettaja { font-weight: 700; }
-.naytto-ohje .latausnappi { display: inline-block; background: #125650; color: #fff; padding: .6rem .9rem; border-radius: .4rem; text-decoration: none; font-weight: 600; }
+.aikataulu-tila { font-weight: 700; color: var(--luumu); }
+.naytto-ohje .odottaa { background: var(--hiekka); color: var(--ink); border: var(--line-w) dashed var(--luumu); padding: .85rem 1rem; }
+.naytto-ohje .viesti { background: var(--valkoinen); color: var(--ink); border: var(--line-w) solid var(--line-strong); padding: .4rem 1rem; margin: .8rem 0; animation: nouse .5s var(--liike) both; }
+.naytto-ohje .viesti-lahettaja { font-weight: 700; color: var(--luumu); }
+.naytto-ohje .latausnappi { display: inline-block; background: var(--luumu); color: var(--hoyry); border: var(--line-w) solid var(--luumu); padding: .6rem 1.2rem; border-radius: var(--radius-pill); text-decoration: none; font: inherit; font-weight: 700; cursor: pointer; transition: background .18s ease, transform .18s var(--liike); }
+.naytto-ohje .latausnappi:hover { background: var(--mustaherukka); color: var(--hoyry); }
+.naytto-ohje .latausnappi:active { transform: scale(.97); }
 .tvt-table { overflow: auto; }
-.tvt-table table { border-collapse: collapse; min-width: 38rem; width: 100%; margin-bottom: .75rem; }
-.tvt-table th, .tvt-table td { padding: .65rem; vertical-align: top; text-align: left; border-bottom: 1px solid #9db8ba; }
-.tvt-table thead { background: #e5f4ed; color: #153832; }
-.tvt-table tbody th { width: 34%; font-weight: 600; }
-.tvt-table .koodi { color: #3d4a4b; font-weight: 400; font-size: .85em; white-space: nowrap; }
+.tvt-table table { border-collapse: collapse; min-width: 38rem; width: 100%; margin-bottom: .75rem; background: var(--valkoinen); }
+.tvt-table th, .tvt-table td { padding: .65rem; vertical-align: top; text-align: left; border-bottom: 1px solid var(--line); }
+.tvt-table thead { background: var(--laventeli); color: var(--luumu); }
+.tvt-table tbody th { width: 34%; font-weight: 500; }
+.tvt-table .koodi { color: var(--ink-soft); font-weight: 400; font-size: .85em; white-space: nowrap; }
 @media print { .naytto-ohje details { break-inside: avoid; } }
 </style>
 </head>
@@ -47,7 +50,7 @@
 <a class="skip-link" href="#sisalto">Siirry ohjeeseen</a>
 <header class="site-header"><div class="header-inner">
   <p class="eyebrow">Oppilaitosnäyttö etänä · 5 työpäivää</p>
-  <h1>Pientoimiston IT-tuki</h1>
+  <h1>Pientoimiston IT&#8209;tuki</h1>
   <p class="lead">Masa aloittaa työt pienessä toimistossa, ja sinä olet toimiston IT-tuki. Viikon aikana teet hänelle aloitusohjeen ja selvität, mille laitteille pitää tehdä jotakin. Testaat myös varayhteyden ja kokoussovelluksen ja käyt läpi, miten toimiston verkko on suojattu.</p>
 </div></header>
 

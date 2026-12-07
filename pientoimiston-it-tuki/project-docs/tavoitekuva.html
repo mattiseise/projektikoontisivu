@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="fi">
+<head>
+<meta charset="utf-8">
+<title>Pientoimiston IT-tuki · tavoitekuva koonnin korttia varten</title>
+<!-- Ylälaidan tyhjä kaista on kortin tunnisteita varten: ne piirtyvät kuvan yläkulmien päälle.
+     Koonnin kortin kuvan lähde. Kuva: kuvat/pientoimiston-it-tuki.jpg (1200×750).
+     Kuvassa ei saa näkyä näytön oikeita vastauksia: laitetunnukset ovat keksittyjä
+     eikä verkkoluonnoksessa ole laitteiden nimiä. -->
+<style>
+@font-face { font-family: "Bricolage Grotesque"; src: url("../../fontit/BricolageGrotesque-latin.woff2") format("woff2"); font-weight: 200 800; }
+* { box-sizing: border-box; }
+html, body { margin: 0; }
+body { width: 1200px; height: 750px; overflow: hidden; background: #f4f5f2; color: #000;
+  font-family: Gotham, Montserrat, "Helvetica Neue", Arial, sans-serif; padding: 132px 28px 0; position: relative; }
+body::before { content: ""; position: absolute; left: 0; right: 0; top: 0; height: 112px; background: #eae3da; }
+h1 { margin: 0; font-family: "Bricolage Grotesque", "Arial Black", sans-serif; font-size: 34px; line-height: 1.12; font-weight: 700; color: #3f1424; letter-spacing: -.01em; }
+.ala { margin: 6px 0 0; font-size: 17px; color: #2d1f21; }
+.luonnos { position: absolute; right: 28px; top: 136px; border: 1.5px solid #3f1424; color: #3f1424; background: #c3b4d9;
+  border-radius: 999px; padding: 7px 20px; font-weight: 700; font-size: 15px; letter-spacing: .12em; }
+.rivi { display: grid; grid-template-columns: 1fr 1.12fr 1fr; gap: 14px; margin-top: 20px; }
+.paneeli { background: #fff; border: 1.5px solid #3f1424; height: 396px; overflow: hidden; display: flex; flex-direction: column; }
+.paneeli h2 { margin: 0; padding: 11px 16px; font-family: "Bricolage Grotesque", "Arial Black", sans-serif; font-size: 20px; color: #f4f5f2; background: #3f1424; }
+.sisus { flex: 1; padding: 14px 16px; background: #eae3da; display: flex; flex-direction: column; gap: 10px; }
+.alaosa { margin-top: auto; background: #fff; border: 1.5px solid rgba(63,20,36,.25); padding: 8px 10px; text-align: center; font-size: 15px; color: #3f1424; font-weight: 500; }
+
+.paperi { background: #fff; border: 1.5px solid rgba(63,20,36,.25); padding: 12px 14px; }
+.paperi b { font-size: 16px; color: #3f1424; }
+.paperi small { display: block; color: #2d1f21; font-size: 12.5px; margin: 3px 0 9px; }
+.kohta { display: flex; align-items: center; gap: 8px; margin: 7px 0; font-size: 13.5px; }
+.nro { width: 20px; height: 20px; background: #3f1424; color: #f4f5f2; font-size: 11.5px; font-weight: 700; display: grid; place-items: center; flex: none; }
+.viiva { height: 8px; background: #eae3da; flex: 1; }
+.viiva.lyhyt { flex: .6; }
+
+table { width: 100%; border-collapse: collapse; background: #fff; border: 1.5px solid rgba(63,20,36,.25); font-size: 13px; }
+th, td { padding: 7px 8px; text-align: left; border-bottom: 1px solid rgba(63,20,36,.15); }
+th { background: #c3b4d9; color: #3f1424; font-size: 12px; }
+.tulos { display: inline-block; border-radius: 999px; padding: 2px 9px; font-size: 11.5px; font-weight: 700; color: #3f1424; }
+.ok { background: #aac1d7; }
+.risti { background: #3f1424; color: #f4f5f2; }
+.avoin { background: #eae3da; }
+.koonti { display: grid; grid-template-columns: repeat(3, 1fr); gap: 7px; }
+.koonti div { background: #fff; border: 1.5px solid rgba(63,20,36,.25); padding: 6px 8px; font-size: 12px; color: #2d1f21; }
+.koonti .palkki { display: block; height: 9px; margin-top: 6px; background: #3f1424; }
+
+.yhteys { display: flex; align-items: center; justify-content: center; gap: 12px; background: #fff; border: 1.5px solid rgba(63,20,36,.25); padding: 12px 8px; }
+.puhelin { width: 44px; height: 78px; border: 3px solid #3f1424; position: relative; background: #f4f5f2; }
+.puhelin::after { content: ""; position: absolute; left: 50%; bottom: 5px; width: 14px; height: 3px; margin-left: -7px; background: #3f1424; }
+.aallot { display: flex; flex-direction: column; align-items: center; gap: 3px; color: #3f1424; font-size: 12px; font-weight: 700; }
+.aallot i { display: block; height: 3px; background: #3f1424; }
+.kone { width: 110px; }
+.ruutu { height: 62px; border: 3px solid #3f1424; background: #c3b4d9; display: grid; place-items: center; font-size: 12px; font-weight: 700; color: #3f1424; }
+.jalka { height: 8px; background: #3f1424; margin: 0 -8px; }
+.luonnospaperi { flex: 1; background: #fff; border: 1.5px solid rgba(63,20,36,.25); position: relative; min-height: 120px; }
+.luonnospaperi svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+
+.viikko { margin-top: 14px; background: #3f1424; padding: 12px 16px; display: grid; grid-template-columns: repeat(5, 1fr); gap: 10px; }
+.paiva { background: #f4f5f2; padding: 8px 10px; font-size: 13px; color: #000; min-height: 62px; }
+.paiva b { display: block; font-size: 14px; color: #3f1424; margin-bottom: 2px; }
+.paiva.uusi { background: #c3b4d9; }
+</style>
+</head>
+<body>
+<h1>Pientoimiston IT-tuki · viikko toimiston IT-tukena</h1>
+<p class="ala">Luonnos siitä, mitä viikon aikana syntyy. Ei kuvakaappaus opiskelijan työstä.</p>
+<div class="luonnos">LUONNOS</div>
+
+<div class="rivi">
+  <section class="paneeli">
+    <h2>Aloitusohje uudelle työntekijälle</h2>
+    <div class="sisus">
+      <div class="paperi">
+        <b>Aloitusohje · versio 5</b>
+        <small>Kenelle: uusi työntekijä · mitä muuttui</small>
+        <div class="kohta"><span class="nro">1</span><span class="viiva"></span></div>
+        <div class="kohta"><span class="nro">2</span><span class="viiva lyhyt"></span></div>
+        <div class="kohta"><span class="nro">3</span>Tukipyynnön tekeminen</div>
+        <div class="kohta"><span class="nro">4</span>Jos mikrofoni ei toimi</div>
+        <div class="kohta"><span class="nro">5</span>Jos Wi-Fi katkeaa</div>
+        <div class="kohta"><span class="nro">6</span>Tulostin ja Wi-Fi-verkko</div>
+      </div>
+      <div class="alaosa">Muokattava tiedosto, PDF ja varmuuskopio</div>
+    </div>
+  </section>
+
+  <section class="paneeli">
+    <h2>Laitteet yhdessä taulukossa</h2>
+    <div class="sisus">
+      <table>
+        <thead><tr><th>Tunnus</th><th>Rekisteri</th><th>Havainto</th><th>Tulos</th></tr></thead>
+        <tbody>
+          <tr><td>L-01</td><td>Käytössä</td><td>Käytössä</td><td><span class="tulos ok">Varmistettu</span></td></tr>
+          <tr><td>L-02</td><td>Huoltoon</td><td>Käytössä</td><td><span class="tulos risti">Ristiriita</span></td></tr>
+          <tr><td>L-03</td><td>Varalla</td><td>–</td><td><span class="tulos avoin">Avoin</span></td></tr>
+          <tr><td>L-04</td><td>Palautettava</td><td>Palautettava</td><td><span class="tulos ok">Varmistettu</span></td></tr>
+          <tr><td>L-05</td><td>Käytössä</td><td>Varalla</td><td><span class="tulos risti">Ristiriita</span></td></tr>
+        </tbody>
+      </table>
+      <div class="koonti">
+        <div>Myynti<span class="palkki" style="width:62%"></span></div>
+        <div>Tuki<span class="palkki" style="width:88%"></span></div>
+        <div>Hallinto<span class="palkki" style="width:44%"></span></div>
+      </div>
+      <div class="alaosa">Toimenpidelista ja koonti asiakkaalle</div>
+    </div>
+  </section>
+
+  <section class="paneeli">
+    <h2>Varayhteys ja toimiston verkko</h2>
+    <div class="sisus">
+      <div class="yhteys">
+        <div class="puhelin"></div>
+        <div class="aallot"><i style="width:34px"></i><i style="width:24px"></i><i style="width:14px"></i>jaettu yhteys</div>
+        <div class="kone"><div class="ruutu">Kokous toimii ✓</div><div class="jalka"></div></div>
+      </div>
+      <div class="luonnospaperi">
+        <svg viewBox="0 0 330 150" fill="none" stroke="#3f1424" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M22 70 q3 -22 30 -20 q24 -2 28 20 q-2 22 -28 21 q-27 2 -30 -21z"/>
+          <path d="M82 70 L120 70"/>
+          <path d="M121 52 l52 1 l-1 36 l-52 -1z"/>
+          <path d="M173 62 L214 34"/><path d="M173 78 L214 112"/>
+          <path d="M215 18 l92 2 l-2 34 l-91 -1z"/>
+          <path d="M215 96 l92 1 l-1 36 l-92 -2z"/>
+          <path d="M232 30 l14 0 M256 30 l14 0 M280 30 l14 0" stroke-width="5"/>
+          <path d="M236 114 l14 0 M262 114 l14 0" stroke-width="5"/>
+        </svg>
+      </div>
+      <div class="alaosa">Verkon kuva käsin ja suojauksen korjauslista</div>
+    </div>
+  </section>
+</div>
+
+<div class="viikko">
+  <div class="paiva"><b>Päivä 1</b>Tukipyyntö, kysymykset ja suunnitelma</div>
+  <div class="paiva"><b>Päivä 2</b>Aloitusohje ja laitteet</div>
+  <div class="paiva uusi"><b>Päivä 3</b>Uusi tukipyyntö kesken viikon</div>
+  <div class="paiva"><b>Päivä 4</b>Varayhteys ja verkko</div>
+  <div class="paiva"><b>Päivä 5</b>Luovutus ja näyttöpuhelu</div>
+</div>
+</body>
+</html>

@@ -71,18 +71,18 @@
 
   /* Kielimerkki näkyy vain kun projekti ei ole suomenkielinen. */
   const KIELET = {
-    en: ["🇬🇧", "EN", "Projekti on englanninkielinen"],
-    sv: ["🇸🇪", "SV", "Projekti on ruotsinkielinen"]
+    en: ["EN", "Projekti on englanninkielinen"],
+    sv: ["SV", "Projekti on ruotsinkielinen"]
   };
 
   function kieliMerkki(p) {
     const k = KIELET[String(p.kieli || "").toLowerCase()];
     if (!k) return "";
-    const [lippu, koodi, selite] = k;
-    return `<span class="kieli-merkki" title="${esc(selite)}"><span aria-hidden="true">${lippu}</span>${esc(koodi)}<span class="vain-ruudunlukijalle">${esc(selite)}</span></span>`;
+    const [koodi, selite] = k;
+    return `<span class="kieli-merkki" title="${esc(selite)}"><span aria-hidden="true">${esc(koodi)}</span><span class="vain-ruudunlukijalle">${esc(selite)}</span></span>`;
   }
 
-  function kortti(p) {
+  function kortti(p, i) {
     const kat = kategoria(p.tyyppi);
     const tilatekstit = { kaynnissa: "Käynnissä", vapaa: "Vapaa", paattynyt: "Päättynyt" };
     const kuva = p.kuva
@@ -122,10 +122,10 @@
       : "";
 
     return `
-      <article class="kortti" data-slug="${esc(p.slug)}">
+      <article class="kortti" data-slug="${esc(p.slug)}" style="--i:${i || 0}">
         <div class="kortti-kuva">
-          ${kuva}
-          <span class="tyyppi-merkki" style="background:${kat.vari}">${esc(kat.lyhyt || kat.nimi)}</span>
+          ${p.sivusto ? `<a class="kortti-kuvalinkki" href="${esc(p.sivusto)}" tabindex="-1" aria-hidden="true">${kuva}</a>` : kuva}
+          <span class="tyyppi-merkki" data-tyyppi="${esc(kat.avain)}" style="background:${kat.vari}">${esc(kat.lyhyt || kat.nimi)}</span>
           <span class="tila-merkki ${esc(p.tila)}">${esc(tilatekstit[p.tila] || "Päättynyt")}</span>
           ${kieliMerkki(p)}
         </div>
@@ -147,7 +147,7 @@
     katRow.innerHTML = napit.map((k) => {
       const n = k.avain === "kaikki" ? projektit.length : projektit.filter((p) => p.tyyppi === k.avain).length;
       return `<button type="button" class="chip${n === 0 ? " tyhja" : ""}" data-kategoria="${k.avain}" aria-pressed="${k.avain === "kaikki"}">
-        ${k.avain === "kaikki" ? "" : `<span class="dot" style="background:${k.vari}"></span>`}${esc(k.nimi)}<span class="count">${n}</span>
+        ${k.avain === "kaikki" ? "" : `<span class="dot" aria-hidden="true"></span>`}${esc(k.nimi)}<span class="count">${n}</span>
       </button>`;
     }).join("");
   }
@@ -160,7 +160,9 @@
 
   /* ---------- renderöinti ---------- */
 
-  function render() {
+  /* Kortit nousevat näkyviin vain sivun avautuessa. Haku ja suodattimet piirtävät listan ilman liikettä. */
+  function render(animoi = true) {
+    ryhmatEl.classList.toggle("ei-animaatiota", !animoi);
     const nakyvat = projektit.filter(osuu).sort(jarjesta);
     tuloksetEl.textContent = nakyvat.length === projektit.length
       ? `${projektit.length} projektia`
@@ -173,12 +175,12 @@
     ryhmatEl.innerHTML = ryhmat.map(({ kat, lista }) => `
       <section class="ryhma" aria-labelledby="ryhma-${kat.avain}">
         <div class="ryhma-otsikko">
-          <span class="mark" style="background:${kat.vari}" aria-hidden="true"></span>
+          <span class="mark" aria-hidden="true"></span>
           <h2 id="ryhma-${kat.avain}">${esc(kat.nimi)}</h2>
           <span class="count">${lista.length}</span>
         </div>
         <p class="ryhma-kuvaus">${esc(kat.kuvaus)}</p>
-        <div class="kortit">${lista.map(kortti).join("")}</div>
+        <div class="kortit">${lista.map((p, i) => kortti(p, i)).join("")}</div>
       </section>`).join("");
 
     tyhjaEl.hidden = nakyvat.length > 0;
@@ -220,13 +222,13 @@
     if (!nappi) return;
     valittuKategoria = nappi.dataset.kategoria;
     paivitaNapit("kategoria", valittuKategoria);
-    render();
+    render(false);
   });
 
   document.querySelectorAll("[data-tila]").forEach((nappi) => nappi.addEventListener("click", () => {
     valittuTila = nappi.dataset.tila;
     paivitaNapit("tila", valittuTila);
-    render();
+    render(false);
   }));
 
   let viive;
@@ -234,7 +236,7 @@
     window.clearTimeout(viive);
     viive = window.setTimeout(() => {
       haku = hakuEl.value.trim().toLowerCase();
-      render();
+      render(false);
     }, 120);
   });
 })();
