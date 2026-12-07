@@ -442,7 +442,7 @@ window.PROJEKTIT = [
     "nimi": "Pientoimiston IT-tuki",
     "tyyppi": "ittuki",
     "tila": "vapaa",
-    "kuvaus": "Valmistele uuden työntekijän työpiste, ratkaise kolme tukipyyntöä ja testaa työsi. Näytön voi tehdä kotona yhdellä tietokoneella.",
+    "kuvaus": "Ratkaise uuden työntekijän kolme tukipyyntöä: aloitusohje, laitelista ja etäpalaverin ääni tai kuva. Näytön voi tehdä kotona yhdellä tietokoneella.",
     "lukuvuosi": "",
     "viikot": "",
     "kesto": "2–3 työpäivää",
@@ -450,7 +450,8 @@ window.PROJEKTIT = [
     "tekniikat": [
       "Tietokone",
       "Selain",
-      "PDF"
+      "PDF",
+      "Taulukkolaskenta"
     ],
     "sivusto": "https://mattiseise.github.io/projektikoontisivu/pientoimiston-it-tuki/",
     "repo": "https://github.com/mattiseise/projektikoontisivu",
