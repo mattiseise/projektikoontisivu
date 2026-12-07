@@ -1,0 +1,27 @@
+﻿TOIMISTON VERKKOMUISTIO — edellisen IT-tukihenkilön muistiinpanot (päivitetty 3/2024)
+
+Tämä on näyttötehtävän kuvitteellinen aineisto.
+
+INTERNET JA REITITIN
+- Toimistolla on valokuituliittymä. Operaattorin kuitupäätteestä lähtee johto reitittimeen.
+- Reititin on neuvotteluhuoneen kaapissa. Sama laite toimii myös Wi-Fi-tukiasemana.
+- Reitittimen asetuksiin pääsee selaimella työverkosta. Hallintatunnus ja salasana ovat yhä ne, jotka lukevat laitteen pohjan tarrassa.
+- Laiteohjelmisto on päivitetty viimeksi vuonna 2022.
+- WPS-painike on käytössä, koska sillä on helppo liittää uusia laitteita.
+- Etähallinta internetistä on päällä, jotta pääsen asetuksiin myös kotoa.
+
+WI-FI-VERKOT
+- Toimisto: työverkko. Suojaus WPA2. Salasana on ollut sama vuodesta 2021, ja se lukee keittiön ilmoitustaululla.
+- Toimisto-vieras: vierasverkko. Siitä pääsee vain internetiin, ei työverkon laitteisiin. Salasana on vaihdettu viimeksi vuonna 2023.
+
+LAITTEET TYÖVERKOSSA
+- Työpisteiden telakat on liitetty johdolla kytkimeen (8 porttia). Kytkin on liitetty reitittimeen.
+- Tiimiarkisto: verkkolevy, jolla on oma kansio jokaiselle tiimille. Toimii vain työverkossa.
+- Tiimiarkiston varmuuskopio otetaan käsin USB-levylle silloin, kun joku muistaa.
+
+MUUT LAITTEET
+- Tulostin (monitoimilaite Toimisto-MFP) on liitetty vierasverkkoon, koska se oli helpointa. Työkoneet eivät aina löydä sitä. Tulostimen hallintasivulla ei ole salasanaa.
+- Neuvotteluhuoneen kamera ja kaiutinmikrofoni on liitetty USB-johdolla huoneen telakkaan.
+
+PALVELUT VERKON ULKOPUOLELLA
+- Yhteinen työ: pilvipalvelu viesteille ja kokouksille. Toimii mistä tahansa verkosta omilla tunnuksilla.

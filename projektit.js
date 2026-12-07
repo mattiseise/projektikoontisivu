@@ -436,5 +436,36 @@ window.PROJEKTIT = [
         "vaatimuksia": 7
       }
     ]
+  },
+  {
+    "slug": "pientoimiston-it-tuki",
+    "nimi": "Pientoimiston IT-tuki",
+    "tyyppi": "ittuki",
+    "tila": "vapaa",
+    "kuvaus": "Olet viikon ajan pienen toimiston IT-tuki. Teet uudelle työntekijälle aloitusohjeen ja selvität, mille laitteille pitää tehdä jotakin. Testaat myös varayhteyden ja kokoussovelluksen ja käyt läpi, miten toimiston verkko on suojattu. Teet näytön kotona omalla tietokoneellasi ja puhelimellasi.",
+    "lukuvuosi": "",
+    "viikot": "",
+    "kesto": "5 työpäivää",
+    "ryhma": "",
+    "tekniikat": [
+      "Tietokone",
+      "Puhelimen yhteyden jakaminen",
+      "Taulukkolaskenta",
+      "Kokoussovellus",
+      "PDF"
+    ],
+    "sivusto": "https://mattiseise.github.io/projektikoontisivu/pientoimiston-it-tuki/",
+    "repo": "https://github.com/mattiseise/projektikoontisivu",
+    "kuva": "",
+    "tutkinto": "Tieto- ja viestintätekniikan perustutkinto",
+    "diaarinumero": "OPH-6216-2025",
+    "vaatimuksia": 12,
+    "luovutus": "",
+    "tutkinnonOsat": [
+      {
+        "nimi": "Tieto- ja viestintätekniikan perustehtävät",
+        "vaatimuksia": 12
+      }
+    ]
   }
 ];

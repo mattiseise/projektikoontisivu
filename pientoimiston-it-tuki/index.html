@@ -1,0 +1,438 @@
+<!doctype html>
+<html lang="fi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Tieto- ja viestintätekniikan perustehtävien oppilaitosnäyttö etänä: viisi työpäivää pientoimiston IT-tukena.">
+<title>Pientoimiston IT-tuki · Näyttöprojektit</title>
+<link rel="icon" href="../kuvat/favicon.svg">
+<link rel="stylesheet" href="../koonti.css">
+<style>
+.naytto-ohje { max-width: 760px; margin: auto; padding: 1.2rem 1rem 2.5rem; }
+.naytto-ohje section { margin: 2.4rem 0; }
+.naytto-ohje h2 { margin-bottom: .6rem; }
+.naytto-ohje h3 { margin: 1.4rem 0 .4rem; font-size: 1.05rem; }
+.naytto-ohje li, .naytto-ohje p { line-height: 1.6; }
+.naytto-ohje li + li { margin-top: .55rem; }
+.naytto-ohje li ul { margin-top: .4rem; }
+.naytto-ohje li ul li + li { margin-top: .2rem; }
+.naytto-ohje a { text-decoration: underline; }
+.naytto-ohje details { background: #fff; color: #152223; border: 1px solid #9db8ba; border-radius: .65rem; margin: .75rem 0; padding: .85rem 1rem; }
+.naytto-ohje summary { font-weight: 700; cursor: pointer; }
+.naytto-ohje :focus-visible { outline: 3px solid #137582; outline-offset: 3px; }
+.naytto-ohje .miksi { background: #eef6f4; color: #152223; border-left: 4px solid #125650; padding: .7rem .9rem; border-radius: 0 .5rem .5rem 0; }
+.naytto-ohje .aika { color: #3d4a4b; font-size: .95rem; margin: 0 0 .6rem; }
+.naytto-ohje .valmis, .naytto-ohje .tallenna { margin: .6rem 0; }
+.naytto-ohje .huom { background: #fff6e0; color: #2b2410; border: 1px solid #d9b65a; border-radius: .65rem; padding: .7rem .9rem; }
+.naytto-ohje .laatikko { background: #fff; color: #152223; border: 1px solid #9db8ba; border-radius: .65rem; padding: .85rem 1rem; margin: 1rem 0; }
+.naytto-ohje .laatikko h3 { margin-top: .2rem; }
+.naytto-ohje .tyovaiheet a { display: inline-block; padding: .15rem 0; }
+.aikataulu-lista { padding-left: 0; list-style: none; }
+.aikataulu-lista .tanaan { font-weight: 700; }
+.aikataulu-tila { font-weight: 700; }
+.naytto-ohje .odottaa { background: #f1f1f4; color: #26262c; border: 1px dashed #5f5f6e; border-radius: .65rem; padding: .85rem 1rem; }
+.naytto-ohje .viesti { background: #fff; color: #152223; border: 1px solid #9db8ba; border-radius: .65rem; padding: .4rem 1rem; margin: .8rem 0; }
+.naytto-ohje .viesti-lahettaja { font-weight: 700; }
+.naytto-ohje .latausnappi { display: inline-block; background: #125650; color: #fff; padding: .6rem .9rem; border-radius: .4rem; text-decoration: none; font-weight: 600; }
+.tvt-table { overflow: auto; }
+.tvt-table table { border-collapse: collapse; min-width: 38rem; width: 100%; margin-bottom: .75rem; }
+.tvt-table th, .tvt-table td { padding: .65rem; vertical-align: top; text-align: left; border-bottom: 1px solid #9db8ba; }
+.tvt-table thead { background: #e5f4ed; color: #153832; }
+.tvt-table tbody th { width: 34%; font-weight: 600; }
+.tvt-table .koodi { color: #3d4a4b; font-weight: 400; font-size: .85em; white-space: nowrap; }
+@media print { .naytto-ohje details { break-inside: avoid; } }
+</style>
+</head>
+<body>
+<a class="skip-link" href="#sisalto">Siirry ohjeeseen</a>
+<header class="site-header"><div class="header-inner">
+  <p class="eyebrow">Oppilaitosnäyttö etänä · 5 työpäivää</p>
+  <h1>Pientoimiston IT-tuki</h1>
+  <p class="lead">Mira aloittaa työt pienessä toimistossa, ja sinä olet toimiston IT-tuki. Viikon aikana teet hänelle aloitusohjeen ja selvität, mille laitteille pitää tehdä jotakin. Testaat myös varayhteyden ja kokoussovelluksen ja käyt läpi, miten toimiston verkko on suojattu.</p>
+</div></header>
+
+<main class="naytto-ohje" id="sisalto">
+<p><a href="../">Takaisin näyttöprojekteihin</a></p>
+
+<nav aria-label="Työvaiheet" class="tyovaiheet">
+  <p><a href="#aloitus">1. Aloitus</a> · <a href="#ohje">2. Aloitusohje</a> · <a href="#laitteet">3. Laitteet</a> · <a href="#yhteys">4. Varayhteys ja kokous</a> · <a href="#verkko">5. Toimiston verkko</a> · <a href="#lisapyynto">Uusi tukipyyntö</a> · <a href="#luovutus">6. Luovutus</a></p>
+  <p><strong>Kaikki kuusi työvaihetta ja kesken viikon tuleva uusi tukipyyntö ovat pakollisia.</strong></p>
+</nav>
+
+<section id="eteneminen">
+  <h2>Näin näyttö etenee</h2>
+  <p>Sinulla on aikaa viisi työpäivää. Näyttö on koko viikon työsi: varaa siihen joka päivä noin kuusi tuntia. Työtä on yhteensä noin 30 tuntia. Jokaisen työvaiheen alussa kerrotaan, kuinka kauan se suunnilleen kestää.</p>
+  <p>Opettajalla on näytössä kaksi roolia. Hän esittää asiakastasi Miraa, ja hän myös arvioi työsi. Aloita Miralle tarkoitetut viestit sanoilla ”Hei Mira” ja kirjoita ne niin kuin kirjoittaisit oikealle asiakkaalle. Kaikki muut viestisi opettaja lukee opettajana, ei Mirana.</p>
+  <p>Näytön lopussa pidätte näyttöpuhelun. Se on videopuhelu, jossa jaat tietokoneesi näytön opettajalle. Näytät hänelle työsi ja selität sen itse.</p>
+
+  <div class="laatikko">
+    <h3>Aikataulusi</h3>
+    <div id="aikataulu"><p>Aikataulu näkyy tässä, kun sivu on latautunut.</p></div>
+    <noscript><p>Aikataulu ja uusi tukipyyntö tarvitsevat JavaScriptiä. Salli se selaimessa tälle sivulle.</p></noscript>
+  </div>
+  <p>Kesken viikon Miralta tulee uusi tukipyyntö, yleensä kolmantena päivänä klo 9.00. Tarkan päivän näet aikataulustasi. Pyyntö ilmestyy tälle sivulle kohtaan <a href="#lisapyynto">Uusi tukipyyntö</a>, etkä näe sitä etukäteen. Varaa sille suunnitelmassasi kolmesta neljään tuntia. Uudessa tukipyynnössä päivität vaiheessa 3 tekemääsi taulukkotiedostoa, joten tee vaihe 3 valmiiksi toisen päivän aikana.</p>
+
+  <div class="laatikko">
+    <h3>Kun odotat vastausta tai jäät jälkeen</h3>
+    <p>Jos tarvitset vastauksen opettajalta tai Miralta, älä pysäytä työtä sen ajaksi. Kirjaa työkirjaukseen, mitä kysyit ja milloin. Jatka työtä, jonka voit tehdä ilman vastausta. Jos vastausta ei ole tullut seuraavan työpäivän alkuun mennessä, lähetä muistutus samaan viestikanavaan. Jos vastaus puuttuu vielä palautuspäivänä, palauta työ silti ja merkitse työkirjaukseen avoimeksi se kohta, joka odottaa vastausta.</p>
+    <p>Vertaa joka päivän lopussa suunnitelmaasi siihen, mitä sait tehtyä. Kirjoita työkirjaukseen, mitä suunnittelit ja mitä sait tehtyä. Jos olet jäljessä enemmän kuin puoli työpäivää, kerro siitä opettajalle samana päivänä: mitä siirrät ja milloin teet sen. Kaikki vaiheet ovat silti pakollisia.</p>
+  </div>
+
+  <h3>Mitä tarvitset?</h3>
+  <ul>
+    <li>Tietokone, jossa on Wi-Fi, selain, tekstinkäsittelyohjelma ja taulukko-ohjelma.</li>
+    <li>Puhelin, jossa on mobiilidata ja jonka liittymä sallii yhteyden jakamisen muille laitteille.</li>
+    <li>Mikrofoni ja kamera. Tietokoneen omat käyvät.</li>
+  </ul>
+  <p>Sinun ei tarvitse muuttaa reitittimen asetuksia eikä asentaa uusia ohjelmia. Älä muuta kotisi verkon asetuksia tämän näytön takia.</p>
+  <p class="huom">Jos jokin laite puuttuu tai et voi jakaa puhelimesi yhteyttä, kerro siitä opettajalle heti ensimmäisenä päivänä. Sovitte silloin lainalaitteesta tai siitä, että teet vaiheen 4 testin koululla. Et voi korvata testiä sillä, että kuvaat sen kirjallisesti.</p>
+
+  <h3>Saako tekoälyä käyttää?</h3>
+  <p>Saat käyttää tekoälyä apuna. Kirjaa käyttö heti työkirjaukseesi. Työkirjaus on tekstitiedosto, jonka aloitat vaiheessa 1. Kirjoita siihen, mitä tekoälytyökalua käytit ja missä työvaiheessa. Kirjoita myös, mitä pyysit, mitkä tekoälyn ehdotukset otit käyttöön, mitkä hylkäsit ja miten tarkistit tuloksen. Anna tekoälylle vain tämän sivun kuvitteellista aineistoa, älä omia tietojasi.</p>
+  <p>Jos et käytä tekoälyä lainkaan, kirjoita työkirjaukseen: ”En käyttänyt tekoälyä.” Vaikka käyttäisit tekoälyä, teet testit itse. Näyttöpuhelussa opettaja pyytää sinua selittämään työsi ja tekemään siihen muutoksen, joten sinun pitää ymmärtää kaikki, minkä palautat.</p>
+
+  <details><summary>Miten näyttö arvioidaan?</summary>
+    <p>Opettaja arvioi, miten osoitat tutkinnon osan ammattitaitovaatimukset. Ne ovat <a href="#osaaminen">sivun lopun taulukossa</a>. Arvosana annetaan ammatillisten perustutkintojen yleisellä asteikolla 1–5. Tässä ovat asteikon kuvaukset tutkinnon perusteista:</p>
+    <ul>
+      <li><strong>Tyydyttävä 1:</strong> toteuttaa työn ohjeiden mukaisesti; toimii yhteistyökykyisesti; tarvitsee joissakin tilanteissa lisäohjeita; hyödyntää työssä tarvittavaa perustietoa; muuttaa toimintaansa saamansa palautteen mukaisesti.</li>
+      <li><strong>Tyydyttävä 2:</strong> toteuttaa työn oma-aloitteisesti ja ohjeiden mukaisesti; toimii yhteistyökykyisesti ja vuorovaikutteisesti; tarvitsee vain harvoissa tilanteissa lisäohjeita; hyödyntää työssä tarvittavaa tietoa tarkoituksenmukaisesti; muuttaa toimintaansa saamansa palautteen ja omien havaintojen mukaisesti.</li>
+      <li><strong>Hyvä 3:</strong> toteuttaa työkokonaisuuden itsenäisesti; toimii yhteistyökykyisesti ja aloitteellisesti vuorovaikutustilanteissa; selviytyy tavanomaisista ongelmanratkaisutilanteista; hyödyntää työssä tarvittavaa tietoa monipuolisesti; arvioi suoriutumistaan realistisesti.</li>
+      <li><strong>Hyvä 4:</strong> suunnittelee ja toteuttaa työkokonaisuuden itsenäisesti; toimii yhteistyökykyisesti ja rakentavasti vuorovaikutustilanteissa; selviytyy ongelmanratkaisutilanteista hyödyntäen monipuolisia ratkaisutapoja; soveltaa työssä tarvittavaa tietoa monipuolisesti ja perustellusti; arvioi suoriutumistaan realistisesti sekä tunnistaa vahvuuksiaan ja kehittämisen kohteitaan.</li>
+      <li><strong>Kiitettävä 5:</strong> suunnittelee ja toteuttaa työkokonaisuuden itsenäisesti ottaen huomioon muut toimijat; toimii yhteistyökykyisesti ja rakentavasti haastavissakin vuorovaikutustilanteissa; soveltaa työssä tarvittavaa tietoa ongelmanratkaisutilanteissa monipuolisesti ja kriittisesti; esittää työhön ja toimintaympäristöön liittyviä perusteltuja kehittämisehdotuksia; arvioi suoriutumistaan realistisesti ja esittää perusteltuja ratkaisuja osaamisensa kehittämiseen; ymmärtää oman työnsä merkityksen osana laajempaa kokonaisuutta.</li>
+    </ul>
+    <p>Käytännössä arvosanaan vaikuttaa se, kuinka itsenäisesti suunnittelet ja teet työn, miten perustelet ratkaisusi ja miten arvioit omaa työtäsi.</p>
+    <p>Näyttöpuhelu on osa näyttöä. Jos et pysty puhelussa selittämään palauttamaasi työtä tai tekemään siihen muutosta, sovitte opettajan kanssa, miten osoitat osaamisesi uudelleen, ennen kuin saat arvosanan.</p>
+  </details>
+</section>
+
+<section id="aloitus">
+  <h2>1. Ota tukipyyntö vastaan ja suunnittele viikko</h2>
+  <p class="aika">Arvioitu työaika: 2–3 tuntia.</p>
+  <p class="miksi"><strong>Miksi:</strong> Aloitat samalla tavalla kuin IT-tuessa oikeasti aloitetaan: luet pyynnön, kysyt asiakkaalta puuttuvat tiedot ja suunnittelet työn. Kun sinulla on suunnitelma, tiedät joka päivä, mitä teet seuraavaksi, ja ehdit pyytää apua ajoissa.</p>
+  <ol>
+    <li>Tee tietokoneellesi näyttökansio, johon tallennat kaiken tämän näytön työn. Lataa sitten <a href="tukipyynto.txt" download>Miran tukipyyntö</a> näyttökansioon ja lue se.</li>
+    <li>Lataa <a href="tyokirjaus-pohja.txt" download>työkirjauksen pohja</a> ja tallenna se näyttökansioon nimellä työkirjaus. Kirjoitat siihen joka päivä, mitä teit, miten testasit, mitä jäi auki ja mitä lähteitä käytit. Kirjoita jokaisen merkinnän alkuun päivämäärä ja kellonaika. Kirjaa siihen myös tekoälyn käyttö.</li>
+    <li>Tarkista jo tänään, että laitteesi riittävät. Löytyykö puhelimesi asetuksista yhteyden jakaminen? Näkyvätkö tietokoneesi mikrofoni ja kamera asetuksissa? Älä vielä ota yhteyden jakamista käyttöön.</li>
+    <li>Lähetä opettajalle viesti siinä kanavassa, josta sait aloituslinkin, ja sovi hänen kanssaan nämä asiat:
+      <ul>
+        <li>Mitä viestikanavaa käytät, kun kirjoitat Miralle ja opettajalle?</li>
+        <li>Mihin palautat työsi ja mihin päivään mennessä?</li>
+        <li>Milloin pidätte näyttöpuhelun ja millä kokoussovelluksella?</li>
+        <li>Milloin Mira kokeilee aloitusohjettasi (vaihe 2)?</li>
+      </ul>
+    </li>
+    <li>Tässä näytössä et muuta oikean reitittimen, tukiaseman tai tulostimen asetuksia. Siksi osoitat yhden ammattitaitovaatimuksen tässä näytössä vain osittain. Loput osoitat erillisellä täydentävällä tehtävällä. Vaatimus on <a href="#osaaminen">sivun lopun taulukon</a> viimeisellä rivillä. Kysy opettajalta:
+      <ul>
+        <li>Mitä täydentävä tehtävä sisältää?</li>
+        <li>Milloin teet sen?</li>
+      </ul>
+      Jos olet jo tehnyt vastaavan työn koulussa, kerro siitä samassa viestissä.
+    </li>
+    <li>Kirjoita Miralle viesti sovittuun viestikanavaan. Kerro, että olet aloittanut työn. Kysy häneltä vähintään kolme asiaa, joihin et löydä vastausta tukipyynnöstä.</li>
+    <li>Lue kaikki työvaiheet läpi. Tee sitten viikon suunnitelma työkirjauksen alkuun. Kirjoita suunnitelmaan:
+      <ul>
+        <li>mitä teet minäkin päivänä</li>
+        <li>minkä vaiheiden pitää olla valmiina päivän 2 lopussa ja minkä päivän 4 lopussa</li>
+        <li>milloin tarvitset opettajaa tai Miraa.</li>
+      </ul>
+      Varaa uudelle tukipyynnölle aikaa sille päivälle, jonka aikataulusi näyttää. Lähetä suunnitelma opettajalle.
+    </li>
+  </ol>
+  <p class="valmis"><strong>Valmis, kun:</strong> olet sopinut opettajan kanssa viestikanavan, palautuksen, näyttöpuhelun ja sen, milloin Mira kokeilee ohjettasi. Olet myös kysynyt täydentävästä tehtävästä, lähettänyt Miralle kysymyksesi ja lähettänyt viikon suunnitelman opettajalle.</p>
+  <p class="tallenna"><strong>Tallenna:</strong> työkirjaus näyttökansioon. Suunnitelma on sen alussa.</p>
+  <p>Jos Miran vastaus viipyy, siirry vaiheeseen 2 ja aloita ohjeiden vertailu. Älä arvaa, mitä Mira vastaisi. Merkitse vertailutaulukkoon avoimeksi ne kohdat, joihin tarvitset hänen vastauksensa, ja täydennä ne, kun vastaus tulee.</p>
+  <details><summary>Vihje: mistä tiedän, mitä Miralta pitää kysyä?</summary><p>Lue tukipyyntö uudelleen yksi virke kerrallaan. Mieti jokaisen virkkeen kohdalla, tiedätkö tarkalleen, mitä Mira tarkoittaa ja mitä hän haluaa lopputulokseksi. Jos joutuisit arvaamaan, kysy siitä.</p></details>
+</section>
+
+<section id="ohje">
+  <h2>2. Kirjoita Miralle toimiva aloitusohje</h2>
+  <p class="aika">Arvioitu työaika: 4–5 tuntia. Lisäksi odotat, että Mira kokeilee ohjetta.</p>
+  <p class="miksi"><strong>Miksi:</strong> Toimistossa on kaksi aloitusohjetta, eikä kumpikaan kelpaa sellaisenaan. Vanhassa ohjeessa on neuvoja, jotka ovat tietoturvan kannalta vaarallisia, ja uudesta luonnoksesta puuttuu kohtia. Teet niistä yhden ohjeen, jonka avulla Mira pääsee aloittamaan työt ensimmäisenä päivänään.</p>
+  <ol>
+    <li>Avaa <a href="aloitusohje-vanha.txt" target="_blank" rel="noopener">vanha ohje (versio 1)</a> ja <a href="aloitusohje-uusi.txt" target="_blank" rel="noopener">uusi luonnos (versio 2)</a>.</li>
+    <li>Tee vertailutaulukko, jossa on yksi rivi ohjeiden jokaiselle numeroidulle kohdalle. Tee taulukkoon nämä sarakkeet:
+      <ul>
+        <li>mitä vanha ohje sanoo</li>
+        <li>mitä uusi luonnos sanoo</li>
+        <li>mitä kirjoitat omaan ohjeeseesi</li>
+        <li>mistä tiedät, että se on oikein (esimerkiksi Miran vastaus, tietoturvaohje tai oma testisi).</li>
+      </ul>
+    </li>
+    <li>Merkitse taulukkoon kohdat, joita et pysty ratkaisemaan itse. Kysy niistä Miralta.</li>
+    <li>Osa kohdista valmistuu vasta myöhemmin:
+      <ul>
+        <li>Varayhteyden sekä kokoussovelluksen mikrofoni- ja kameraluvat testaat vaiheessa 4.</li>
+        <li>Wi-Fi-verkon ja tulostimen ohjeet tarkistat vaiheessa 5.</li>
+        <li>Vieraita koskevan kohdan teet uuden tukipyynnön tai vaiheen 5 yhteydessä sen mukaan, kumpi tulee ensin.</li>
+      </ul>
+      Kirjoita näihin kohtiin nyt se, minkä jo tiedät, ja merkitse ne keskeneräisiksi.
+    </li>
+    <li>Kirjoita oma ohjeesi. Ohjeesi on versio 3, koska versiot 1 ja 2 ovat jo olemassa. Kirjoita ohjeen alkuun:
+      <ul>
+        <li>kenelle ohje on tarkoitettu</li>
+        <li>mikä versio se on</li>
+        <li>milloin teit sen</li>
+        <li>mitä muutit edelliseen versioon verrattuna.</li>
+      </ul>
+      Kirjoita ohjeeseen, miten Mira toimii turvallisesti toimistossa sellaisena kuin se on nyt. Asiat, jotka toimistossa pitää korjata, kirjoitat myöhemmin vaiheen 5 korjauslistaan.
+    </li>
+    <li>Tallenna ohje näin. Toimi samalla tavalla aina, kun teet ohjeesta uuden version.
+      <ul>
+        <li>Tallenna muokattava tiedosto uudella nimellä, esimerkiksi aloitusohje-v3.</li>
+        <li>Tallenna samasta versiosta PDF-tiedosto.</li>
+        <li>Tee varmuuskopiokansio näyttökansion ulkopuolelle, esimerkiksi koulun pilvitallennukseen tai muistitikulle. Kopioi muokattava tiedosto varmuuskopiokansioon.</li>
+      </ul>
+    </li>
+    <li>Varmista, että saat ohjeen takaisin varmuuskopiosta. Kopioi ohje varmuuskopiokansiosta tietokoneellesi uuteen kansioon. Avaa kopioitu tiedosto ja tarkista, että se on ohjeen uusin versio.</li>
+    <li>Pyydä Miraa kokeilemaan ohjettasi ja korjaa ohje sen mukaan:
+      <ul>
+        <li>Pyydä Miraa kokeilemaan ohjetta tilanteessa, jossa hän aloittaa työt ja tekee ensimmäisen tukipyyntönsä.</li>
+        <li>Pyydä samalla Miralta palautetta siitä, miten olet tähän asti palvellut häntä.</li>
+        <li>Korjaa ohjeesta ne kohdat, joissa Mira ei tiennyt, mitä tehdä, tai ymmärsi ohjeen väärin.</li>
+        <li>Tallenna ohjeesta uusi versio: uusi tiedostonimi, PDF-tiedosto ja kopio varmuuskopiokansioon.</li>
+        <li>Kirjaa työkirjaukseen saamasi palaute ja se, mitä muutit. Jos mitään ei tarvinnut muuttaa, kirjaa sekin.</li>
+      </ul>
+    </li>
+  </ol>
+  <p class="valmis"><strong>Valmis, kun:</strong> vertailutaulukossa on ohjeiden jokainen kohta, Mira on kokeillut ohjetta ja olet varmistanut, että saat ohjeen uusimman version takaisin varmuuskopiosta.</p>
+  <p class="tallenna"><strong>Tallenna:</strong> vertailutaulukko ja ohjeen jokainen versio muokattavana tiedostona ja PDF-tiedostona näyttökansioon. Kopioi uusin muokattava versio myös varmuuskopiokansioon.</p>
+  <p>Ohje ei ole vielä lopullinen. Täydennät sitä vaiheissa 4 ja 5 ja uuden tukipyynnön yhteydessä. Aina kun muutat ohjetta, tallennat siitä uuden version. Sen numero on yhtä suurempi kuin edellisen version.</p>
+</section>
+
+<section id="laitteet">
+  <h2>3. Selvitä, mille laitteille pitää tehdä jotakin</h2>
+  <p class="aika">Arvioitu työaika: 6–7 tuntia. Tee tämä vaihe valmiiksi toisen päivän aikana.</p>
+  <p class="miksi"><strong>Miksi:</strong> Toimiston laiterekisterissä ja varaston inventaarioissa on samoista laitteista eri tietoja. Laiterekisteri on toimiston lista kaikista laitteista ja niiden tilasta. Inventaariossa varaston työntekijät käyvät laitteet läpi ja kirjaavat, missä tilassa ne ovat. Mira ei tiedä, mihin tietoon hän voi luottaa. Yhdistät tiedot niin, että hän näkee yhdestä taulukosta, mille laitteille pitää tehdä jotakin ja mitkä tiedot ovat vielä epävarmoja.</p>
+  <ol>
+    <li>Lataa <a href="laitelista.csv" download>laiterekisteri</a> ja <a href="varastohavainnot.csv" download>varaston inventaarioiden havainnot</a>. Tiedostot ovat CSV-tiedostoja eli tekstitiedostoja, joissa sarakkeet on erotettu puolipisteellä.
+      <ul>
+        <li>Luo taulukko-ohjelmassa uusi tiedosto. Sitä kutsutaan tässä taulukkotiedostoksi.</li>
+        <li>Tuo kumpikin CSV-tiedosto taulukkotiedostoon omalle välilehdelleen. Näitä kahta välilehteä kutsutaan tässä lähdevälilehdiksi.</li>
+        <li>Tallenna taulukkotiedosto taulukko-ohjelman omassa muodossa, esimerkiksi .xlsx.</li>
+      </ul>
+      Älä muuta lähdevälilehtiä, koska niissä on alkuperäiset tiedot.
+    </li>
+    <li>Tee kolmas välilehti omaa työtäsi varten. Sitä kutsutaan tässä työvälilehdeksi.
+      <ul>
+        <li>Kopioi työvälilehdelle kaikki rivit havaintojen lähdevälilehdeltä.</li>
+        <li>Tarkista, onko laitetunnukset (sarake Tunnus) ja tilat (sarakkeet Tila ja Havaittu tila) kirjoitettu molemmilla lähdevälilehdillä samalla tavalla. Kaikkia eroja et huomaa katsomalla, esimerkiksi välilyöntiä laitetunnuksen lopussa.</li>
+        <li>Tee työvälilehdelle apusarakkeet. Kirjoita niihin kaava, joka muuttaa laitetunnukset ja tilat samaan kirjoitusasuun, esimerkiksi poistaa ylimääräiset välilyönnit.</li>
+      </ul>
+    </li>
+    <li>Päätä, miten käsittelet ristiriitaiset tiedot, ja kirjoita säännöt näkyviin työvälilehdelle. Sääntöjesi pitää vastata näihin kysymyksiin:
+      <ul>
+        <li>Mikä havainto on voimassa, jos samasta laitteesta on monta havaintoa?</li>
+        <li>Milloin jätät laitteen tiedon avoimeksi eli selvittämättä?</li>
+        <li>Mitä teet havainnolle, jonka laitetunnusta ei ole rekisterissä?</li>
+      </ul>
+    </li>
+    <li>Tee työvälilehdelle taulukko, jossa rekisterin jokainen laite on omalla rivillään. Hae jokaiselle laitteelle se havainto, joka on sääntöjesi mukaan voimassa. Käytä hakukaavaa tai taulukko-ohjelman toimintoa, jolla taulukoita voi yhdistää. Älä yhdistä tietoja käsin laite kerrallaan, koska silloin toimenpidelista ja koonti eivät päivity itsestään, kun tiedot muuttuvat. Tarkista myös toiseen suuntaan: onko havainnoissa laitetunnuksia, joita ei ole rekisterissä?</li>
+    <li>Merkitse jokaiselle laitteelle tarkistuksen tulos:
+      <ul>
+        <li><em>Varmistettu:</em> voimassa oleva havainto on sama kuin rekisterin tila.</li>
+        <li><em>Ristiriita:</em> voimassa oleva havainto on eri kuin rekisterin tila.</li>
+        <li><em>Avoin:</em> havaintoa ei ole tai et voi sääntöjesi mukaan sanoa, mikä havainto on voimassa.</li>
+      </ul>
+      Älä korjaa tietoja arvaamalla. Saat yhtenäistää kirjoitusasun, esimerkiksi poistaa välilyönnin. Et saa vaihtaa laitetunnusta toiseksi, vaikka arvaisit, mitä sillä tarkoitetaan.
+    </li>
+    <li>Tee Miralle toimenpidelista ja koonti:
+      <ul>
+        <li>Toimenpidelista on lista laitteista, joille pitää tehdä jotakin. Rajaa lista sen mukaan, mitä Mira vastasi kysymyksiisi vaiheessa 1. Jos et ole saanut vastausta, tee lista koko toimiston laitteista.</li>
+        <li>Listassa pitää näkyä ainakin laitetunnus, laite, tiimi, rekisterin tila, voimassa oleva havainto ja tarkistuksen tulos. Lisää listaan suodatin, jotta Mira voi rajata listaa itse.</li>
+        <li>Koonti on yhteenvetotaulukko. Siitä näkee, montako laitetta kullakin tiimillä on kussakin tilassa. Tee koonti koko toimiston laitteista.</li>
+        <li>Näytä ristiriitaiset ja avoimet laitteet koonnissa omina lukuinaan. Niiden oikeaa tilaa ei vielä tiedetä. Jos laskisit ne mukaan tilojen määriin, koonnin luvut olisivat väärin.</li>
+      </ul>
+    </li>
+    <li>Tarkista työsi kahdella tavalla:
+      <ul>
+        <li>Tarkista käsin. Valitse kolme laitetta: yksi varmistettu, yksi ristiriitainen ja yksi avoin. Etsi niiden rivit lähdevälilehdiltä ja tarkista, että merkintäsi on oikein.</li>
+        <li>Testaa, päivittyykö taulukkotiedosto. Tallenna taulukkotiedostosta kopio ja muuta kopiossa yhden havainnon tilaa. Katso, muuttuvatko toimenpidelista ja koonti oikein. Poista kopio lopuksi.</li>
+      </ul>
+    </li>
+    <li>Lähetä toimenpidelista ja koonti Miralle. Kerro viestissä lyhyesti, mitkä tiedot ovat varmoja ja mitkä pitää vielä selvittää. Kerro myös, miten rajasit listan.</li>
+  </ol>
+  <p class="valmis"><strong>Valmis, kun:</strong> Mira on saanut toimenpidelistan ja koonnin. Osaat näyttää, miltä lähdevälilehtien riveiltä mikä tahansa koonnin luku tulee, ja osaat kertoa, miksi jätit jonkin laitteen avoimeksi.</p>
+  <p class="tallenna"><strong>Tallenna:</strong> taulukkotiedosto, jossa on kaksi lähdevälilehteä, työvälilehti, säännöt, toimenpidelista ja koonti.</p>
+  <details><summary>Vihje: jos CSV-tiedosto aukeaa väärin</summary><p>Jos kaikki tiedot näkyvät yhdessä sarakkeessa tai ääkköset ovat rikki, älä avaa tiedostoa kaksoisnapsauttamalla. Tuo se taulukko-ohjelman tuontitoiminnolla (Excelissä Tiedot ja sitten Tekstistä/CSV). Valitse erottimeksi puolipiste ja merkistöksi UTF-8.</p></details>
+  <details><summary>Vihje: jos hakukaava ei löydä laitetta tai löytää väärän havainnon</summary>
+    <p>Kokeile hakukaavaa ensin yhdellä laitetunnuksella. Jos kaava ei löydä laitetta, etsi laitetunnus havaintojen välilehdeltä Etsi-toiminnolla (Ctrl+F) ennen kuin merkitset laitteen avoimeksi. Vertaa laitetunnuksia merkki merkiltä: onko toisessa välilyönti, pieni kirjain tai ylimääräinen merkki? Kirjoitusasua korjaavia kaavoja ovat esimerkiksi POISTA.VÄLIT, ISOT ja VAIHDA (englanniksi TRIM, UPPER ja SUBSTITUTE).</p>
+    <p>Hakukaavoja ovat esimerkiksi XHAKU ja PHAKU (englanniksi XLOOKUP ja VLOOKUP). Hakukaava antaa tulokseksi ensimmäisen rivin, jonka se löytää. Jos samasta laitteesta on monta havaintoa, mieti, missä järjestyksessä työvälilehden havaintojen pitää olla, jotta kaava löytää oikean. Koonnin voi tehdä Pivot-taulukolla tai laskentakaavalla, esimerkiksi LASKE.JOS.JOUKKO (englanniksi COUNTIFS).</p>
+  </details>
+</section>
+
+<section id="yhteys">
+  <h2>4. Testaa varayhteys ja kokoussovellus</h2>
+  <p class="aika">Arvioitu työaika: 3–4 tuntia.</p>
+  <p class="miksi"><strong>Miksi:</strong> Mira kysyy, mitä hän tekee, jos Wi-Fi katkeaa juuri ennen kokousta. Silloin hän voi käyttää varayhteytenä puhelimensa jaettua yhteyttä. Kokeilet yhteyden jakamista omilla laitteillasi, jotta ohjeesi perustuu testiin eikä arvaukseen. Samalla selvität, miksi kokoussovellus ei kuullut Miran mikrofonia.</p>
+  <p class="huom">Tee tämä testi eri aikaan kuin näyttöpuhelu, koska puhelu katkeaa, kun tietokone vaihtaa verkkoa. Peitä kuvakaappauksista oma nimesi ja muut tiedot, joista sinut voi tunnistaa. Kokoussovelluksen testi kestää muutaman minuutin, joten se kuluttaa mobiilidataa vain vähän.</p>
+  <ol>
+    <li>Etsi puhelimen asetuksista yhteyden jakaminen (englanniksi hotspot). Sen nimi voi olla esimerkiksi Oma yleisyhteyspiste, Mobiilitukiasema tai Hotspot. Varmista kolme asiaa ennen kuin otat yhteyden jakamisen käyttöön:
+      <ul>
+        <li>verkon nimessä ei ole omaa nimeäsi</li>
+        <li>suojaus on päällä (WPA2 tai WPA3)</li>
+        <li>salasanassa on vähintään 12 merkkiä.</li>
+      </ul>
+      Kirjaa työkirjaukseen, että tarkistit nämä kolme asiaa. Älä ota asetuksista kuvaa äläkä kirjoita salasanaa mihinkään tiedostoon. Apua saat <a href="https://support.apple.com/fi-fi/111785" target="_blank" rel="noopener">Applen ohjeesta</a> tai <a href="https://support.google.com/android/answer/9059108?hl=fi" target="_blank" rel="noopener">Androidin ohjeesta</a>.
+    </li>
+    <li>Ota yhteyden jakaminen käyttöön. Yhdistä tietokone puhelimen jaettuun yhteyteen ja avaa jokin julkinen verkkosivu. Ota kuvakaappaus, jossa näkyvät verkon nimi ja avattu sivu. Jos puhelimesi näyttää, mitkä laitteet käyttävät jaettua yhteyttä, kirjaa ne työkirjaukseen.</li>
+    <li>Yhdistä jaettuun yhteyteen myös toinen laite, jos sinulla on sellainen, esimerkiksi tabletti. Jos toista laitetta ei ole, kirjaa työkirjaukseen, ettei sinulla ollut toista laitetta.</li>
+    <li>Testaa, toimiiko kokoussovellus jaetun yhteyden kautta. Avaa sovittu kokoussovellus ja kokeile mikrofonia ja kameraa sovelluksen laiteasetuksissa tai kokouksen esikatselussa. Jos sovellus pyytää lupaa käyttää mikrofonia tai kameraa, anna lupa vain tälle sovellukselle tai sivustolle. Ota kuvakaappaus laiteasetuksista, joissa näkyvät valittu mikrofoni ja kamera. Kameran kuvan saat peittää.</li>
+    <li>Etsi yksi englanninkielinen tukiohje, joka neuvoo, mitä pitää tehdä, kun mikrofoni ei toimi kokouksessa. Ohjeen pitää olla tietokoneesi, puhelimesi tai kokoussovelluksen valmistajalta. Lue siitä, mitä syitä vialle voi olla. Kirjaa työkirjaukseen ohjeen osoite.</li>
+    <li>Aiheuta omalle koneellesi tahallaan sama vika, joka Miralla oli:
+      <ul>
+        <li>Valitse tukiohjeesta yksi syy, jonka voit turvallisesti aiheuttaa omalle koneellesi. Voit esimerkiksi estää kokoussovellusta käyttämästä mikrofonia tietokoneen tai selaimen asetuksista. Aiheuta vika.</li>
+        <li>Ota kuvakaappaus siitä, miltä vika näyttää kokoussovelluksessa.</li>
+        <li>Korjaa asetus ja varmista, että mikrofoni toimii taas. Ota toinen kuvakaappaus.</li>
+        <li>Kirjaa työkirjaukseen toinen mahdollinen syy Miran vikaan ja se, miten sen voi tarkistaa.</li>
+      </ul>
+    </li>
+    <li>Lopeta testi näin:
+      <ul>
+        <li>Laita yhteyden jakaminen puhelimesta pois päältä.</li>
+        <li>Poista puhelimesi verkko tietokoneen tallennetuista Wi-Fi-verkoista, jotta tietokone ei yhdistä siihen myöhemmin itsestään.</li>
+        <li>Tarkista, että tietokone käyttää taas tavallista verkkoyhteyttäsi.</li>
+      </ul>
+    </li>
+    <li>Täydennä aloitusohjeen kaksi keskeneräistä kohtaa: mitä Mira tekee, kun Wi-Fi katkeaa, ja missä järjestyksessä hän tarkistaa asiat, kun mikrofoni ei toimi. Kun kirjoitat tarkistusjärjestystä, käytä apuna englanninkielistä tukiohjetta, jonka löysit. Kirjaa työkirjaukseen, mitkä neuvot otit siitä ja mitkä jätit pois. Tallenna ohjeesta uusi versio: uusi tiedostonimi, PDF-tiedosto ja kopio varmuuskopiokansioon.</li>
+  </ol>
+  <p class="valmis"><strong>Valmis, kun:</strong> sinulla on neljä kuvakaappausta, olet nähnyt Miran vian omalla koneellasi ja korjannut sen, ja aloitusohjeessa on testaamasi ohjeet varayhteydestä ja mikrofonista.</p>
+  <p class="tallenna"><strong>Tallenna:</strong> neljä kuvakaappausta (jaettu yhteys ja avattu sivu, kokoussovelluksen laiteasetukset, vika näkyvissä, vika korjattuna), työkirjauksen merkinnät ja aloitusohjeen uusi versio.</p>
+  <details><summary>Vihje: jos yhteyden jakaminen tai mikrofonin estäminen ei onnistu</summary>
+    <p>Tarkista yksi asia kerrallaan. Toimiiko mobiilidata puhelimessa? Näkyykö jaettu yhteys tietokoneen Wi-Fi-verkkojen listassa? Aukeaako verkkosivu, kun olet yhdistänyt tietokoneen? Kirjaa työkirjaukseen, mihin asti pääsit. Jos liittymäsi tai laitteesi asetukset estävät testin, kerro siitä opettajalle samana päivänä ja sopikaa, miten teet testin toisella tavalla.</p>
+    <p>Mikrofonin luvat löytyvät Windowsissa kohdasta Asetukset, Tietosuoja ja suojaus, Mikrofoni. Macissa ne löytyvät kohdasta Järjestelmäasetukset, Tietosuoja ja suojaus, Mikrofoni. Nimet voivat vaihdella käyttöjärjestelmän version mukaan. Selaimessa sivuston luvat aukeavat osoiterivin vasemman reunan kuvakkeesta. Jos et pysty muuttamaan mikrofonin asetuksia tietokoneen asetuksista, käytä kokoussovellusta selaimessa ja estä mikrofoni selaimen asetuksista. Jos selaimenkin asetukset on lukittu, kirjaa se työkirjaukseen ja kerro opettajalle samana päivänä.</p>
+    <p>Tallennetut Wi-Fi-verkot löytyvät Windowsissa kohdasta Asetukset, Verkko ja internet, Wi-Fi, Hallitse tunnettuja verkkoja. Macissa ne löytyvät kohdasta Järjestelmäasetukset, Wi-Fi.</p>
+  </details>
+  <details><summary>Vihje: mistä englanninkielisen tukiohjeen löytää?</summary><p>Valmistajien tukisivuja ovat esimerkiksi support.microsoft.com, support.apple.com ja support.google.com. Hae englanniksi, esimerkiksi sanoilla <em>microphone not working</em> ja kokoussovelluksen nimellä. Voit myös vaihtaa suomenkielisen tukisivun kielen englanniksi.</p></details>
+</section>
+
+<section id="verkko">
+  <h2>5. Selvitä, miten toimiston verkko on rakennettu ja suojattu</h2>
+  <p class="aika">Arvioitu työaika: 5–6 tuntia.</p>
+  <p class="miksi"><strong>Miksi:</strong> Mira ja toimiston vieraat käyttävät toimiston verkkoa joka päivä. Edellisen IT-tukihenkilön muistiosta näet, miten verkko on rakennettu. Muistiosta näet myös, että moni asia on jäänyt hoitamatta. Kun piirrät verkosta kuvan ja käyt suojauksen läpi, osaat kertoa Miralle, mihin hän pääsee mistäkin verkosta ja mitkä asiat toimistossa pitää korjata ensin.</p>
+  <ol>
+    <li>Lue <a href="toimiston-verkko.txt" target="_blank" rel="noopener">toimiston verkkomuistio</a>. Piirrä sen perusteella kuva toimiston verkosta käsin paperille. Laatikot ja viivat riittävät. Kuvassa pitää näkyä laitteet, työverkko, vierasverkko ja yhteys internetiin. Merkitse kuvaan, mistä verkosta pääsee Tiimiarkistoon. Ota kuvasta valokuva.</li>
+    <li>Piirrä samalla tavalla kaksi pienempää kuvaa. Ensimmäisessä on puhelimen jaettu yhteys, jota testasit vaiheessa 4. Toisessa on tavallinen kotiverkko, jossa on reititin ja muutama laite. Keksi kotiverkko itse. Älä piirrä omaa kotiverkkoasi, jotta et jaa kotisi tietoja.</li>
+    <li>Tee uusi tekstitiedosto nimellä verkkoselvitys. Vertaa siinä kolmea verkkoa, jotka piirsit, ja vastaa näihin kysymyksiin:
+      <ul>
+        <li>Mitä kautta tietokone pääsee internetiin kussakin kolmessa verkossa?</li>
+        <li>Mistä verkosta pääsee Tiimiarkistoon ja mistä ei?</li>
+      </ul>
+    </li>
+    <li>Käy muistio läpi suojauksen kannalta. Etsi vähintään viisi asiaa, jotka toimistossa pitää korjata, ja tee niistä korjauslista verkkoselvitykseen. Kirjoita jokaisesta, mitä haittaa siitä voi seurata ja mitä asialle pitää tehdä.</li>
+    <li>Viimeistele korjauslista:
+      <ul>
+        <li>Laita korjaukset tärkeysjärjestykseen. Käytä apuna kahta kysymystä. Kuinka helposti ulkopuolinen pääsee tämän puutteen takia käsiksi toimiston laitteisiin tai verkkoon? Kuinka paljon haittaa siitä olisi?</li>
+        <li>Tarkista vähintään kahdesta korjauksesta laitevalmistajan tai Kyberturvallisuuskeskuksen ohjeesta, miten korjaus tehdään. Merkitse lähde korjauslistaan.</li>
+      </ul>
+    </li>
+    <li>Selvitä tämä Miran tilanne ja kirjoita vastaus verkkoselvitykseen. Vieraan kone avaa verkkosivut mutta ei Tiimiarkistoa. Myöhemmin Miran työkonekaan ei avaa Tiimiarkistoa, vaikka verkkosivut toimivat. Kumpi tilanne on normaali ja kumpi on vika? Kirjoita viasta kaksi mahdollista syytä ja se, minkä asian tarkistat ensin.</li>
+    <li>Mitä tässä näytössä käsiteltyjä asioita toimisto voisi hoitaa uudemmalla tavalla? Yksi esimerkki on kirjautuminen ilman salasanaa. Ehdota toimistolle kahta uudempaa tapaa. Ainakin toisen pitää olla jokin muu kuin kirjautuminen ilman salasanaa. Kirjoita verkkoselvitykseen kummastakin, mitä hyötyä siitä olisi ja missä tilanteessa se ei sopisi tälle toimistolle.</li>
+    <li>Täydennä aloitusohjeen Wi-Fi-verkkoa ja tulostinta koskevat kohdat. Jos vieraita koskeva kohta on vielä keskeneräinen, kirjoita se nyt. Jos teit sen jo uuden tukipyynnön yhteydessä, tarkista, että se vastaa verkkoselvitystäsi. Tallenna ohjeesta uusi versio: uusi tiedostonimi, PDF-tiedosto ja kopio varmuuskopiokansioon.</li>
+  </ol>
+  <p class="valmis"><strong>Valmis, kun:</strong> kuvista näkee, mitä kautta tietokone pääsee internetiin ja mistä verkosta pääsee Tiimiarkistoon, ja verkkoselvityksessä on vertailu, korjauslista tärkeysjärjestyksessä, vastaus Miran tilanteeseen ja kaksi ehdotusta.</p>
+  <p class="tallenna"><strong>Tallenna:</strong> valokuvat kolmesta verkkokuvasta, verkkoselvitys ja aloitusohjeen uusi versio.</p>
+  <p>Jos käsin piirtäminen ei onnistu sinulta, sovi opettajan kanssa toinen tapa.</p>
+  <details><summary>Sanasto: verkkomuistion laitteet</summary>
+    <ul>
+      <li><strong>Kuitupääte:</strong> operaattorin laite, johon valokuitu tulee talon ulkopuolelta.</li>
+      <li><strong>Reititin:</strong> laite, joka yhdistää toimiston verkon internetiin.</li>
+      <li><strong>Tukiasema:</strong> laite, joka tekee Wi-Fi-verkon. Toimistossa reititin on myös tukiasema.</li>
+      <li><strong>Kytkin:</strong> laite, johon liitetään monta laitetta verkkojohdolla.</li>
+      <li><strong>Telakka:</strong> työpisteen laite, johon kannettava tietokone liitetään yhdellä johdolla.</li>
+      <li><strong>Verkkolevy:</strong> verkkoon liitetty tallennuslaite, jolle tiedostot tallennetaan yhteiseen käyttöön.</li>
+      <li><strong>Laiteohjelmisto:</strong> laitteen oma ohjelmisto, jota valmistaja päivittää.</li>
+    </ul>
+  </details>
+  <details><summary>Vihje: mistä tiedän, mikä muistiossa on vaarallista?</summary><p>Mieti jokaisen muistion rivin kohdalla, kuka pääsee laitteeseen tai verkkoon ja millä tunnuksilla tai salasanoilla. Jos et tunne jotain sanaa, esimerkiksi WPS tai etähallinta, hae siitä tietoa laitevalmistajan tukisivulta tai Kyberturvallisuuskeskuksen sivuilta. Kirjaa työkirjaukseen, mistä tiedon löysit.</p></details>
+</section>
+
+<section id="lisapyynto">
+  <h2>Uusi tukipyyntö kesken viikon</h2>
+  <p class="aika">Arvioitu työaika: 3–4 tuntia.</p>
+  <div id="lisapyynto-sisalto" aria-live="polite"><p class="odottaa">Tämä kohta aukeaa aikataulussa mainittuna päivänä klo 9.00. Silloin näet tässä Miran viestin ja työvaiheen ohjeet.</p></div>
+</section>
+
+<section id="luovutus">
+  <h2>6. Viimeistele työkirjaus ja luovuta työ Miralle</h2>
+  <p class="aika">Arvioitu työaika: 3–4 tuntia näyttöpuheluineen.</p>
+  <p class="miksi"><strong>Miksi:</strong> Työ on valmis vasta, kun asiakas tietää, mitä hän sai, ja joku toinen pystyy jatkamaan siitä, mihin sinä jäit. Luovutuksessa kerrot Miralle lopputuloksen ja näytät opettajalle, että osaat tehdä ja selittää työsi itse.</p>
+  <ol>
+    <li>Viimeistele työkirjaus. Tarkista, että siinä on jokaiselta päivältä, mitä teit, miten testasit, mitä jäi auki ja mitä lähteitä käytit. Tarkista myös, että tekoälyn käyttö on kirjattu ja että varmuuskopiokansiossa on aloitusohjeen uusin versio.</li>
+    <li>Vertaa viikon suunnitelmaasi siihen, mitä oikeasti tapahtui. Kirjoita työkirjauksen loppuun, mikä meni suunnitelman mukaan, mikä muuttui ja mitä tekisit ensi kerralla toisin.</li>
+    <li>Arvioi omaa osaamistasi tämän viikon perusteella. Kirjoita työkirjauksen loppuun:
+      <ul>
+        <li>Mitkä asiat osaat hyvin?</li>
+        <li>Mitä sinun pitää vielä harjoitella?</li>
+        <li>Miten aiot kehittää osaamistasi?</li>
+      </ul>
+    </li>
+    <li>Kirjoita työkirjauksen loppuun yksi ehdotus siitä, miten toimiston IT-tukea kannattaisi parantaa. Se voi koskea esimerkiksi sitä, miten laitetiedot pidetään ajan tasalla. Perustele ehdotus sillä, mitä huomasit tämän viikon aikana.</li>
+    <li>Lähetä Miralle luovutusviesti viimeistään palautuspäivän aamuna, jotta hän ehtii vastata. Kerro viestissä:
+      <ul>
+        <li>mitä hän saa</li>
+        <li>mikä toimii</li>
+        <li>mitä jäi auki</li>
+        <li>mitä hänen pitää tehdä seuraavaksi.</li>
+      </ul>
+      Perustele lyhyesti tärkeimmät ratkaisusi. Pyydä palautetta työstäsi.
+    </li>
+    <li>Kirjaa Miran palaute työkirjaukseen. Kirjoita myös, mitä muutit palautteen perusteella tai miksi muutosta ei tarvittu.</li>
+    <li>Palauta opettajalle sovittuun palautuspaikkaan nämä:
+      <ul>
+        <li>työkirjaus, jossa on myös suunnitelma, oma arviosi ja ehdotuksesi</li>
+        <li>ohjeiden vertailutaulukko</li>
+        <li>aloitusohjeen kaikki versiot muokattavina tiedostoina ja uusimman version PDF-tiedosto</li>
+        <li>taulukkotiedosto ja sen kopio, jonka tallensit ennen uutta inventaariota</li>
+        <li>valokuvat kolmesta verkkokuvasta ja verkkoselvitys</li>
+        <li>vaiheen 4 neljä kuvakaappausta</li>
+      </ul>
+      Viestisi Miralle näkyvät opettajalle viestikanavassa, joten niitä ei tarvitse palauttaa erikseen.
+    </li>
+    <li>Pidä näyttöpuhelu. Jaa puhelussa tietokoneesi näyttö ja käy läpi nämä viisi asiaa:
+      <ul>
+        <li>Kopioi aloitusohjeen uusin versio takaisin varmuuskopiosta ja avaa se.</li>
+        <li>Valitse yksi koonnin luku ja näytä, miltä lähdevälilehtien riveiltä se tulee.</li>
+        <li>Näytä vaiheen 4 kuvakaappaukset ja kerro, mitä teit.</li>
+        <li>Selitä toimiston verkon kuvan avulla, mitä kautta Miran työkone pääsee internetiin ja Tiimiarkistoon ja miksi vieraan kone ei pääse Tiimiarkistoon. Kerro myös, mikä korjauslistasi kohta on tärkein.</li>
+        <li>Tallenna taulukkotiedostosta uusi kopio. Opettaja pyytää sinua tekemään siihen pienen muutoksen. Kerro ensin, mitä odotat tapahtuvan. Tee sitten muutos ja tarkista, muuttuvatko toimenpidelista ja koonti oikein.</li>
+      </ul>
+    </li>
+  </ol>
+  <p class="valmis"><strong>Valmis, kun:</strong> Mira on saanut luovutusviestin, hänen palautteensa on kirjattu työkirjaukseen, opettajalla on kaikki tiedostot ja näyttöpuhelu on pidetty.</p>
+  <p class="huom">Älä julkaise näytön aineistoa tai tekemiäsi tiedostoja verkossa. Älä laita mihinkään tiedostoon salasanoja tai henkilötietoja.</p>
+</section>
+
+<section id="osaaminen">
+  <h2>Mitä osaamista tässä näytössä osoitat?</h2>
+  <p>Taulukossa ovat kaikki 12 ammattitaitovaatimusta, jotka kuuluvat tutkinnon osaan Tieto- ja viestintätekniikan perustehtävät (25 osaamispistettä). Jokaisen kohdalla kerrotaan, missä työvaiheessa osaaminen näkyy. Viimeisen vaatimuksen osoitat tässä näytössä vain osittain. Siksi sovit jo vaiheessa 1 opettajan kanssa, miten osoitat loput.</p>
+  <details><summary>Näytä kaikki 12 ammattitaitovaatimusta</summary>
+  <p>Kapealla näytöllä voit vierittää taulukkoa sivusuunnassa.</p>
+  <div class="tvt-table" tabindex="0" role="region" aria-label="Osaamisen kattavuustaulukko">
+  <table>
+    <thead><tr><th scope="col">Ammattitaitovaatimus: opiskelija…</th><th scope="col">Missä se näkyy tässä näytössä?</th><th scope="col">Riittääkö tämä näyttö?</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">toimii hyvällä palveluasenteella <span class="koodi">(1561)</span></th><td>Kerrot viesteissäsi Miralle, että olet ottanut pyynnön työn alle, milloin hän saa vastauksen ja mitä teit. Vaiheet 1, 2, 3 ja 6 sekä uusi tukipyyntö.</td><td>Kyllä</td></tr>
+      <tr><th scope="row">palvelee sisäisiä tai ulkoisia asiakkaita <span class="koodi">(1560)</span></th><td>Hoidat Miran tukipyynnöt alusta luovutukseen asti. Kaikki vaiheet.</td><td>Kyllä</td></tr>
+      <tr><th scope="row">varmistaa asiakkaan tarpeen ja perustelee asiakkaalle ratkaisun <span class="koodi">(1559)</span></th><td>Kysyt Miralta puuttuvat tiedot vaiheessa 1 ja perustelet ratkaisusi luovutusviestissä vaiheessa 6 sekä vastauksessasi uuteen tukipyyntöön.</td><td>Kyllä</td></tr>
+      <tr><th scope="row">pyytää palautetta omasta toiminnasta <span class="koodi">(1558)</span></th><td>Pyydät Miralta palautetta vaiheessa 2 ja luovutuksessa vaiheessa 6. Kirjaat, mitä muutit palautteen perusteella.</td><td>Kyllä</td></tr>
+      <tr><th scope="row">käyttää työpaikan viestintäkanavia ja ohjelmistoja <span class="koodi">(1557)</span></th><td>Käytät sovittua viestikanavaa, kokoussovellusta, tekstinkäsittelyohjelmaa ja taulukko-ohjelmaa. Vaiheet 1–6.</td><td>Kyllä</td></tr>
+      <tr><th scope="row">käyttää alan perussanastoa ja tuntee uusia trendejä <span class="koodi">(1556)</span></th><td>Käytät verkon ja laitteiden termejä kuvissa ja perusteluissa ja ehdotat toimistolle kahta uudempaa tapaa hoitaa jokin asia. Vaihe 5.</td><td>Kyllä</td></tr>
+      <tr><th scope="row">hyödyntää englanninkielistä materiaalia ongelmanratkaisussa <span class="koodi">(1555)</span></th><td>Käytät englanninkielistä tukiohjetta, kun selvität mikrofonivikaa ja teet Miralle mikrofonin tarkistusjärjestyksen. Vaihe 4.</td><td>Kyllä</td></tr>
+      <tr><th scope="row">ratkaisee ongelmia hakemalla tietoa <span class="koodi">(1554)</span></th><td>Haet tietoa valmistajien ja Kyberturvallisuuskeskuksen ohjeista, kun selvität mikrofonivian (vaihe 4) ja teet toimiston suojauksen korjauslistan (vaihe 5).</td><td>Kyllä</td></tr>
+      <tr><th scope="row">käyttää työssä tarvittavia käyttöjärjestelmiä <span class="koodi">(1553)</span></th><td>Tietokoneella hallitset tiedostoja ja varmuuskopiota, mikrofonin ja kameran käyttölupia sekä tallennettuja verkkoja. Puhelimella teet yhteyden jakamisen asetukset. Vaiheet 2 ja 4.</td><td>Kyllä</td></tr>
+      <tr><th scope="row">jakaa ja ottaa käyttöön verkkoyhteyden eri päätelaitteilla ottaen huomioon tietoturvan <span class="koodi">(1552)</span></th><td>Jaat puhelimen yhteyden suojattuna, otat sen käyttöön tietokoneella (ja toisella laitteella, jos sinulla on sellainen), testaat yhteyden ja suljet sen. Vaihe 4.</td><td>Kyllä, kun teet käytännön testin</td></tr>
+      <tr><th scope="row">tuntee internetin ja koti- ja pienyrityksen verkon perusrakenteen <span class="koodi">(1551)</span></th><td>Piirrät toimiston verkon, kotiverkon ja puhelimen jaetun yhteyden, vertaat niitä ja selität toimiston verkon näyttöpuhelussa. Vaiheet 5 ja 6.</td><td>Kyllä</td></tr>
+      <tr><th scope="row">hallitsee ja suojaa koti- ja pienyrityksen tietoliikenne- ja oheislaitteita <span class="koodi">(1550)</span></th><td>Suojaat ja suljet puhelimen jaetun yhteyden ja hallitset mikrofonin ja kameran käyttölupia (vaihe 4). Teet toimiston laitteista korjauslistan, jossa kerrot, miten ne pitää suojata (vaihe 5). Et kuitenkaan muuta oikean reitittimen, tukiaseman tai tulostimen asetuksia.</td><td>Osittain. Loput osoitat erillisellä täydentävällä tehtävällä, jossa teet suojausasetuksia oikeaan verkkolaitteeseen ja oheislaitteeseen. Opettaja kertoo vaiheessa 1, mitä tehtävä sisältää ja milloin teet sen. Jos olet jo osoittanut tämän osaamisen muualla, opettaja päättää, voiko sen ottaa huomioon.</td></tr>
+    </tbody>
+  </table>
+  </div>
+  <p>Vaatimukset ovat samat tutkinnon perusteissa OPH-6216-2025 ja OPH-4948-2021. Suluissa oleva numero on vaatimuksen tunnus ePerusteissa.</p>
+  </details>
+</section>
+</main>
+
+<footer><div class="footer-inner"><p>Tieto- ja viestintätekniikan perustutkinto · Tieto- ja viestintätekniikan perustehtävät · Näyttöprojektit</p></div></footer>
+<script src="lisapyynto.js"></script>
+<script src="ajastus.js"></script>
+</body>
+</html>

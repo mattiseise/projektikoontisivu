@@ -1,0 +1,10 @@
+﻿ALOITUSOHJE v1 (päivitetty 8/2023) — vanha ohje, ei käytössä sellaisenaan
+
+1. Kirjaudu työkoneelle tunnuksilla, jotka sait esihenkilöltä sähköpostilla. Voit pitää saman salasanan.
+2. Yhdistä kone Toimisto-nimiseen Wi-Fi-verkkoon. Salasana on keittiön ilmoitustaululla.
+3. Avaa Tiimiarkisto ja etsi tiimisi kansio. Tallenna työtiedostot sinne.
+4. Tulostin löytyy nimellä Toimisto-MFP. Jos se ei näy, vaihda vierasverkkoon tulostuksen ajaksi.
+5. Lähetä tukipyyntö vastaamalla viestiin, jossa sait tämän ohjeen. Liitä kuvakaappaus koko näytöstä ja tunnuksesi, niin asia hoituu nopeammin.
+6. Jos kokoussovellus pyytää lupaa käyttää kameraa tai mikrofonia, salli molemmat pysyvästi kaikille sivustoille.
+7. Jos Wi-Fi ei toimi, odota, että yhteys palautuu. Varayhteydestä ei ole ohjetta.
+8. Vieraille voi antaa Toimisto-verkon salasanan.

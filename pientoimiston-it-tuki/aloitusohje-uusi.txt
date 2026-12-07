@@ -1,0 +1,10 @@
+﻿ALOITUSOHJE v2 (luonnos 10/2026) — kesken, ei hyväksytty
+
+1. Kirjaudu työkoneelle omilla tunnuksillasi. Vaihda salasana, kun kirjaudut ensimmäisen kerran.
+2. Yhdistä kone työverkkoon. (Puuttuu: verkon nimi ja se, mistä salasanan saa.)
+3. Avaa Yhteinen työ -palvelu ja valitse tiimisi näkymä. Tiimiarkistoa ei enää käytetä. (Tarkista tämä!)
+4. Tulostin: ohje puuttuu.
+5. Lähetä tukipyyntö sovittuun tukikanavaan. Kerro, mitä yritit ja mitä tapahtui. Älä lähetä tunnuksia tai asiakastietoja.
+6. Tarkista kokoussovelluksesta, mikä mikrofoni ja mikä kamera on valittu. (Puuttuu: ohje kameran ja mikrofonin käyttöluvista.)
+7. Jos Wi-Fi ei toimi, voit kokeilla puhelimen yhteyden jakamista. (Puuttuu: miten yhteys suojataan, testataan ja suljetaan. Ei tiedetä, toimivatko Tiimiarkisto ja Yhteinen työ jaetun yhteyden kautta.)
+8. Vieraat: ohje puuttuu.
