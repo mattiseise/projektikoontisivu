@@ -49,6 +49,10 @@
 .tvt-table thead { background: var(--laventeli); color: var(--luumu); }
 .tvt-table tbody th { width: 34%; font-weight: 500; }
 .tvt-table .koodi { color: var(--ink-soft); font-weight: 400; font-size: .85em; white-space: nowrap; }
+.naytto-ohje .palautus-ruksit { list-style: none; padding: 0; margin: .45rem 0 1.15rem; }
+.palautus-ruksit label { display: flex; align-items: flex-start; gap: .65rem; padding: .25rem 0; cursor: pointer; }
+.palautus-ruksit input { flex: 0 0 auto; margin: .22em 0 0; inline-size: 1.15rem; block-size: 1.15rem; accent-color: var(--luumu); }
+.palautus-ruksit input:focus-visible { outline: 2px solid var(--luumu); outline-offset: 3px; }
 @media print { .naytto-ohje details { break-inside: avoid; } }
 </style>
 </head>
@@ -491,22 +495,30 @@
 
 <section id="palautuslista">
   <h2>Palautuslista</h2>
+  <p>Ruksaa kohdat sitä mukaa, kun ne ovat valmiit. Ruksit tallentuvat vain tähän selaimeen, eivätkä ne näy opettajalle.</p>
   <div class="laatikko">
     <h3>Säilytä itselläsi</h3>
-    <ul>
-      <li>Kirjoita jokaiselle aloitusohjeen versiolle uusi tiedostonimi, esimerkiksi <code>aloitusohje-v3</code>. Säilytä kaikki muokattavat versiot ja niiden PDF-tiedostot näyttökansiossa. Pidä uusimmasta muokattavasta versiosta kopio näyttökansion ulkopuolella.</li>
-      <li>Pidä tallessa taulukon alkuperäiset lähdevälilehdet sekä ennen uutta inventaariota tallennettu työkirjan kopio.</li>
+    <ul class="palautus-ruksit" role="list">
+      <li><label><input type="checkbox" id="palautus-ohjeversiot"><span>Kirjoita jokaiselle aloitusohjeen versiolle uusi tiedostonimi, esimerkiksi <code>aloitusohje-v3</code>. Säilytä kaikki muokattavat versiot ja niiden PDF-tiedostot näyttökansiossa. Pidä uusimmasta muokattavasta versiosta kopio näyttökansion ulkopuolella.</span></label></li>
+      <li><label><input type="checkbox" id="palautus-lahdevalilehdet"><span>Pidä tallessa taulukon alkuperäiset lähdevälilehdet sekä ennen uutta inventaariota tallennettu työkirjan kopio.</span></label></li>
     </ul>
     <h3>Palauta opettajalle</h3>
-    <ul>
-      <li>Työkirjaus: viikon suunnitelma, merkinnät, tekoälymerkintä, oma arvio ja parannusehdotus.</li>
-      <li>Ohjeiden vertailutaulukko, tekemäsi aloitusohjeen kaikki muokattavat versiot ja vain uusimman version PDF.</li>
-      <li>Lopullinen taulukkotiedosto ja ennen uutta inventaariota tallennettu kopio.</li>
-      <li>Kolme verkkokuvaa, verkkoselvitys ja vaiheen 4 neljä kuvakaappausta.</li>
+    <ul class="palautus-ruksit" role="list">
+      <li><label><input type="checkbox" id="palautus-tyokirjaus"><span>Työkirjaus: viikon suunnitelma, merkinnät, tekoälymerkintä, oma arvio ja parannusehdotus.</span></label></li>
+      <li><label><input type="checkbox" id="palautus-ohjeet"><span>Ohjeiden vertailutaulukko, tekemäsi aloitusohjeen kaikki muokattavat versiot ja vain uusimman version PDF.</span></label></li>
+      <li><label><input type="checkbox" id="palautus-taulukot"><span>Lopullinen taulukkotiedosto ja ennen uutta inventaariota tallennettu kopio.</span></label></li>
+      <li><label><input type="checkbox" id="palautus-verkkoaineisto"><span>Kolme verkkokuvaa, verkkoselvitys ja vaiheen 4 neljä kuvakaappausta.</span></label></li>
     </ul>
     <p>Viestit Masalle jäävät sovittuun Teams-keskusteluun tai -kanavaan. Näyttöpuhelun jälkeen täydennä työkirjaukseen opettajan palaute ja lähetä vain päivitetty työkirjaus uudelleen.</p>
     <h3>Näytä puhelussa</h3>
-    <p>Näytä palautus varmuuskopiosta, yhden koontiluvun lähderiveihin asti ulottuva tarkistus, neljä kuvakaappausta ja toimiston verkkokuva. Tee opettajan pyytämä taulukkomuutos työkopioon. <a href="#luovutus">Tarkemmat ohjeet ovat vaiheessa 6.</a></p>
+    <ul class="palautus-ruksit" role="list">
+      <li><label><input type="checkbox" id="palautus-varmuuskopio"><span>Palauta uusin aloitusohje varmuuskopiosta ja avaa se.</span></label></li>
+      <li><label><input type="checkbox" id="palautus-koontiluku"><span>Näytä, miltä lähderiveiltä yksi koontiluku tulee.</span></label></li>
+      <li><label><input type="checkbox" id="palautus-kuvakaappaukset"><span>Näytä vaiheen 4 neljä kuvakaappausta.</span></label></li>
+      <li><label><input type="checkbox" id="palautus-toimiston-verkko"><span>Näytä toimiston verkkokuva.</span></label></li>
+      <li><label><input type="checkbox" id="palautus-taulukkomuutos"><span>Tee opettajan pyytämä taulukkomuutos työkopioon.</span></label></li>
+    </ul>
+    <p><a href="#luovutus">Tarkemmat ohjeet ovat vaiheessa 6.</a></p>
   </div>
 </section>
 <section id="osaaminen">
@@ -541,5 +553,26 @@
 <footer><div class="footer-inner"><p>Tieto- ja viestintätekniikan perustutkinto · Tieto- ja viestintätekniikan perustehtävät · Näyttöprojektit</p></div></footer>
 <script src="lisapyynto.js?v=20261208b"></script>
 <script src="ajastus.js?v=20261208b"></script>
+<script>
+(() => {
+  const keyPrefix = 'pientoimiston-it-tuki:palautuslista:';
+  for (const box of document.querySelectorAll('#palautuslista input[type="checkbox"]')) {
+    const key = keyPrefix + box.id;
+    try {
+      box.checked = localStorage.getItem(key) === '1';
+    } catch {
+      // The checklist can still be used with storage disabled.
+    }
+    box.addEventListener('change', () => {
+      try {
+        if (box.checked) localStorage.setItem(key, '1');
+        else localStorage.removeItem(key);
+      } catch {
+        // Keep the checkbox usable for this visit.
+      }
+    });
+  }
+})();
+</script>
 </body>
 </html>
