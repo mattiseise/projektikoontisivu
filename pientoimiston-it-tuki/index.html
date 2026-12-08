@@ -97,12 +97,41 @@
   <div class="laatikko" id="viikkokartta">
     <h3>Viikkokartta</h3>
     <p>Alla on viikon runko. Päätä itse, mitä teet minkäkin päivän aikana, kunhan saavutat tarkistuspisteet. Aloita laitelista jo ensimmäisenä päivänä: sen pitää olla valmis ennen uutta tukipyyntöä.</p>
-    <ol>
-      <li><strong>Päivä 1: aloita työ.</strong> Tee näyttökansio, kirjaa kysymykset ja sovi käytännön asiat opettajan kanssa. Etsi kokeilija aloitusohjeelle. Aloita ohjeiden vertailu ja laiteaineistojen tuonti. Lue Masan vastaus, kun se on auennut.</li>
-      <li><strong>Päivä 2: laitelista valmiiksi.</strong> Tarkista koonti ja lähetä se sekä toimenpidelista Masalle Teamsissa. Jos et vielä tiedä, mihin Teamsissa lähetät, kirjaa viesti työkirjaukseen ja jatka työtä. Tee aloitusohjeesta luonnos. Merkitse siihen, mitkä kohdat vielä odottavat testejä tai verkkomuistiota.</li>
-      <li><strong>Päivät 3–4: testaa ja vastaa uuteen pyyntöön.</strong> Katso aikataulusta, milloin uusi tukipyyntö aukeaa. Tee yhteys- ja kokoustestit ja selvitä toimiston verkko. Päivän 4 lopussa uusi tukipyyntö on hoidettu, testit ja verkkoselvitys on tehty ja aloitusohje on viimeisteltävänä.</li>
-      <li><strong>Päivä 5: viimeistele ja luovuta.</strong> Tarkista aloitusohjeen lopullinen versio ja työkirjaus, palauta työ ja pidä näyttöpuhelu sovittuna aikana.</li>
-    </ol>
+    <p>Ruksaa jokainen toimi, kun se on tehty. Ruksit tallentuvat tähän selaimeen.</p>
+    <h4>Päivä 1: aloita työ</h4>
+    <ul class="palautus-ruksit" role="list">
+      <li><label><input type="checkbox" id="viikko-kansio"><span>Tee näyttökansio.</span></label></li>
+      <li><label><input type="checkbox" id="viikko-kysymykset"><span>Kirjaa kysymykset Masalle.</span></label></li>
+      <li><label><input type="checkbox" id="viikko-sovi"><span>Sovi käytännön asiat opettajan kanssa.</span></label></li>
+      <li><label><input type="checkbox" id="viikko-kokeilija"><span>Etsi kokeilija aloitusohjeelle.</span></label></li>
+      <li><label><input type="checkbox" id="viikko-vertailu"><span>Aloita ohjeiden vertailu.</span></label></li>
+      <li><label><input type="checkbox" id="viikko-aineistot"><span>Aloita laiteaineistojen tuonti.</span></label></li>
+      <li><label><input type="checkbox" id="viikko-vastaus"><span>Lue Masan vastaus, kun se on auennut.</span></label></li>
+    </ul>
+    <h4>Päivä 2: laitelista valmiiksi</h4>
+    <p>Jos et vielä tiedä, mihin Teamsissa lähetät, kirjaa viesti työkirjaukseen ja jatka työtä.</p>
+    <ul class="palautus-ruksit" role="list">
+      <li><label><input type="checkbox" id="viikko-koonti"><span>Tarkista koonti.</span></label></li>
+      <li><label><input type="checkbox" id="viikko-laheta"><span>Lähetä koonti ja toimenpidelista Masalle Teamsissa.</span></label></li>
+      <li><label><input type="checkbox" id="viikko-luonnos"><span>Tee aloitusohjeesta luonnos.</span></label></li>
+      <li><label><input type="checkbox" id="viikko-avoimet"><span>Merkitse luonnokseen, mitkä kohdat vielä odottavat testejä tai verkkomuistiota.</span></label></li>
+    </ul>
+    <h4>Päivät 3–4: testaa ja vastaa uuteen pyyntöön</h4>
+    <p>Tee nämä viimeistään päivän 4 loppuun mennessä.</p>
+    <ul class="palautus-ruksit" role="list">
+      <li><label><input type="checkbox" id="viikko-aika"><span>Katso aikataulusta, milloin uusi tukipyyntö aukeaa.</span></label></li>
+      <li><label><input type="checkbox" id="viikko-testit"><span>Tee yhteys- ja kokoustestit.</span></label></li>
+      <li><label><input type="checkbox" id="viikko-verkko"><span>Tee toimiston verkkoselvitys.</span></label></li>
+      <li><label><input type="checkbox" id="viikko-tukipyynto"><span>Hoida uusi tukipyyntö.</span></label></li>
+      <li><label><input type="checkbox" id="viikko-viimeisteltava"><span>Täydennä aloitusohje niin pitkälle, että se on valmis viimeisteltäväksi.</span></label></li>
+    </ul>
+    <h4>Päivä 5: viimeistele ja luovuta</h4>
+    <ul class="palautus-ruksit" role="list">
+      <li><label><input type="checkbox" id="viikko-ohje"><span>Tarkista aloitusohjeen lopullinen versio.</span></label></li>
+      <li><label><input type="checkbox" id="viikko-tyokirjaus"><span>Tarkista työkirjaus.</span></label></li>
+      <li><label><input type="checkbox" id="viikko-palauta"><span>Palauta työ.</span></label></li>
+      <li><label><input type="checkbox" id="viikko-puhelu"><span>Pidä näyttöpuhelu sovittuna aikana.</span></label></li>
+    </ul>
   </div>
 
   <h3>Mitä tarvitset?</h3>
@@ -556,8 +585,8 @@
 <script>
 (() => {
   const keyPrefix = 'pientoimiston-it-tuki:palautuslista:';
-  for (const box of document.querySelectorAll('#palautuslista input[type="checkbox"]')) {
-    const key = keyPrefix + box.id;
+  for (const box of document.querySelectorAll('#palautuslista input[type="checkbox"], #viikkokartta input[type="checkbox"]')) {
+    const key = (box.id.startsWith('viikko-') ? 'pientoimiston-it-tuki:viikkokartta:' : keyPrefix) + box.id;
     try {
       box.checked = localStorage.getItem(key) === '1';
     } catch {
