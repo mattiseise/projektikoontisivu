@@ -17,9 +17,10 @@
   var LISAPYYNNON_KELLO = 10;
   var VASTAUKSEN_KELLO = 14;
   /* Tämän toteutuksen aikataulu. Sivu käyttää sitä, kun aloituslinkkiä ei ole annettu.
-     Näyttö alkaa ti 8.12.2026, uusi tukipyyntö aukeaa to 10.12. klo 10.00 ja palautus on ma 14.12.
+     Näyttö alkoi ti 8.12.2026 ja uusi tukipyyntö aukesi to 10.12. klo 10.00. Palautus oli ensin ma 14.12.,
+     ja aikaa on jatkettu ma 11.1.2027 asti ("palautus", voi jättää tyhjäksi).
      Päivän "voimassa" jälkeen sivu ei enää käytä tätä aikataulua. */
-  var OLETUS = { alku: "2026-12-08", lisa: "", voimassa: "2026-12-20" };
+  var OLETUS = { alku: "2026-12-08", lisa: "", palautus: "2027-01-11", voimassa: "2027-01-17" };
   var AVAIN = "pientoimisto-it-tuki";
   var VIIKONPAIVAT = ["su", "ma", "ti", "ke", "to", "pe", "la"];
   var VIIKONPAIVANA = ["sunnuntaina", "maanantaina", "tiistaina", "keskiviikkona", "torstaina", "perjantaina", "lauantaina"];
@@ -142,8 +143,9 @@
           (nyt >= hetki ? " Masalta tuli uusi tukipyyntö" : " Masalta tulee uusi tukipyyntö") + kello));
       }
       if (n === PAIVIA) {
-        rivi.appendChild(document.createTextNode(
-          " Viimeinen työpäivä. Palauta työ ja pidä näyttöpuhelu opettajan kanssa sovittuna aikana."));
+        rivi.appendChild(document.createTextNode(tila.palautus
+          ? " Alkuperäinen palautuspäivä. Aikaa on jatkettu."
+          : " Viimeinen työpäivä. Palauta työ ja pidä näyttöpuhelu opettajan kanssa sovittuna aikana."));
       }
       if (samaPaiva(d, nyt)) {
         tanaan = n;
@@ -152,13 +154,26 @@
       }
       lista.appendChild(rivi);
     }
+    if (tila.palautus) {
+      var jatko = elementti("li");
+      jatko.appendChild(elementti("strong", "Palautus · " + lyhyesti(tila.palautus)));
+      jatko.appendChild(document.createTextNode(" Palauta työ viimeistään tänä päivänä ja pidä näyttöpuhelu opettajan kanssa sovittuna aikana."));
+      if (samaPaiva(tila.palautus, nyt)) {
+        jatko.className = "tanaan";
+        jatko.appendChild(elementti("span", " (tänään)"));
+      }
+      lista.appendChild(jatko);
+    }
     kohde.appendChild(lista);
     var eka = tyopaiva(alku, 1);
     var vika = tyopaiva(alku, PAIVIA);
+    if (tila.palautus) vika = tila.palautus;
     var loppu = new Date(vika.getFullYear(), vika.getMonth(), vika.getDate() + 1);
     var teksti = "";
     if (nyt < eka) teksti = "Näyttösi alkaa " + paivana(eka);
     else if (tanaan) teksti = "Tänään on näyttösi päivä " + tanaan + ".";
+    else if (tila.palautus && nyt < loppu) teksti = "Aikaa on jatkettu. Palauta työ viimeistään " + paivana(tila.palautus);
+    else if (nyt >= loppu && tila.palautus) teksti = "Palautuspäivä on mennyt. Jos työ on kesken, sovi jatkosta opettajan kanssa.";
     else if (nyt >= loppu) teksti = "Näytön viisi työpäivää ovat päättyneet. Jos työ on kesken, sovi jatkosta opettajan kanssa.";
     if (teksti) kohde.appendChild(elementti("p", teksti, "aikataulu-tila"));
     if (!samaPaiva(alku, eka)) {
@@ -273,7 +288,8 @@
       if (t) tila = tulkitse(t.alku, t.lisa || "", t.k || "");
       var voimassa = luePaiva(OLETUS.voimassa);
       if ((!tila || tila.virhe) && voimassa && new Date() < new Date(voimassa.getFullYear(), voimassa.getMonth(), voimassa.getDate() + 1)) {
-        tila = { alku: luePaiva(OLETUS.alku), lisa: OLETUS.lisa ? luePaiva(OLETUS.lisa) : null };
+        tila = { alku: luePaiva(OLETUS.alku), lisa: OLETUS.lisa ? luePaiva(OLETUS.lisa) : null,
+          palautus: OLETUS.palautus ? luePaiva(OLETUS.palautus) : null };
       }
     }
     var kelpaa = tila && !tila.virhe;
